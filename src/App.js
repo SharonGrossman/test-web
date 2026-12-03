@@ -1,79 +1,111 @@
+import { useEffect, useState } from 'react';
 import portrait from './assets/sharon.jpg';
 import { profile, experience, education, skills } from './data';
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
-    <main className="page">
-      <header className="intro">
-        <img
-          className="intro__photo"
-          src={portrait}
-          alt=""
-          width="72"
-          height="72"
-        />
-        <div className="intro__text">
-          <h1>{profile.name}</h1>
-          <p className="intro__role">
-            {profile.role} at {profile.company} · {profile.location}
-          </p>
-          <p className="intro__summary">{profile.summary}</p>
-          <nav className="intro__links" aria-label="Links">
-            {profile.links.map((link, index) => (
-              <span key={link.href}>
-                {index > 0 && <span className="dot" aria-hidden="true">·</span>}
-                <a href={link.href} target="_blank" rel="noreferrer">
+    <div className={`shell${ready ? ' is-ready' : ''}`}>
+      <div className="glow glow--a" aria-hidden="true" />
+      <div className="glow glow--b" aria-hidden="true" />
+      <div className="glow glow--c" aria-hidden="true" />
+
+      <main className="page">
+        <header className="intro reveal" style={{ '--delay': '0ms' }}>
+          <div className="intro__avatar">
+            <img src={portrait} alt="" width="80" height="80" />
+          </div>
+          <div className="intro__text">
+            <p className="intro__eyebrow">
+              <span className="pulse" aria-hidden="true" />
+              {profile.company} · {profile.location}
+            </p>
+            <h1>{profile.name}</h1>
+            <p className="intro__role">{profile.role}</p>
+            <p className="intro__summary">{profile.summary}</p>
+            <nav className="intro__links" aria-label="Links">
+              {profile.links.map((link) => (
+                <a
+                  key={link.href}
+                  className="chip-link"
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {link.label}
                 </a>
-              </span>
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        <section className="block reveal" style={{ '--delay': '80ms' }}>
+          <h2>
+            <span className="mark mark--teal" aria-hidden="true" />
+            Experience
+          </h2>
+          <ul className="list">
+            {experience.map((role, index) => (
+              <li
+                key={`${role.company}-${role.title}`}
+                className="role"
+                style={{ '--i': index }}
+              >
+                <div className="list__row">
+                  <strong>
+                    {role.title}
+                    <span className="at"> @ {role.company}</span>
+                  </strong>
+                  <span className="list__meta">{role.period}</span>
+                </div>
+                <p>{role.detail}</p>
+              </li>
             ))}
-          </nav>
-        </div>
-      </header>
+          </ul>
+        </section>
 
-      <section className="block">
-        <h2>Experience</h2>
-        <ul className="list">
-          {experience.map((role) => (
-            <li key={`${role.company}-${role.title}`}>
-              <div className="list__row">
-                <strong>
-                  {role.title}, {role.company}
-                </strong>
-                <span className="list__meta">{role.period}</span>
-              </div>
-              <p>{role.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className="block reveal" style={{ '--delay': '160ms' }}>
+          <h2>
+            <span className="mark mark--coral" aria-hidden="true" />
+            Skills
+          </h2>
+          <ul className="skills">
+            {skills.map((skill, index) => (
+              <li key={skill} style={{ '--i': index }}>
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="block">
-        <h2>Skills</h2>
-        <ul className="skills">
-          {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="block">
-        <h2>Education</h2>
-        <ul className="list list--tight">
-          {education.map((item) => (
-            <li key={item.school}>
-              <div className="list__row">
-                <strong>
-                  {item.degree}, {item.school}
-                </strong>
-                {item.period ? (
-                  <span className="list__meta">{item.period}</span>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+        <section className="block reveal" style={{ '--delay': '240ms' }}>
+          <h2>
+            <span className="mark mark--amber" aria-hidden="true" />
+            Education
+          </h2>
+          <ul className="list list--tight">
+            {education.map((item) => (
+              <li key={item.school} className="role">
+                <div className="list__row">
+                  <strong>
+                    {item.degree}
+                    <span className="at"> · {item.school}</span>
+                  </strong>
+                  {item.period ? (
+                    <span className="list__meta">{item.period}</span>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+    </div>
   );
 }
