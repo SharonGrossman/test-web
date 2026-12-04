@@ -31,7 +31,7 @@ export default function App() {
     <div
       ref={stageRef}
       className={`stage${ready ? ' is-ready' : ''}`}
-      style={{ '--mx': '50%', '--my': '40%' }}
+      style={{ '--mx': '50%', '--my': '42%' }}
     >
       <div className="mesh" aria-hidden="true" />
       <div className="orb orb--a" aria-hidden="true" />
@@ -42,22 +42,27 @@ export default function App() {
 
       <main className="card">
         <div className="portrait reveal" style={{ '--d': '0ms' }}>
-          <img src={portrait} alt="" width="148" height="148" />
+          <svg className="orbit" viewBox="0 0 160 160" aria-hidden="true">
+            <circle className="orbit__track" cx="80" cy="80" r="74" />
+            <circle className="orbit__dash orbit__dash--a" cx="80" cy="80" r="74" />
+            <circle className="orbit__dash orbit__dash--b" cx="80" cy="80" r="66" />
+            <circle className="orbit__dot orbit__dot--a" cx="80" cy="6" r="3.2" />
+            <circle className="orbit__dot orbit__dot--b" cx="80" cy="14" r="2.2" />
+          </svg>
+          <div className="portrait__photo">
+            <img src={portrait} alt="" width="148" height="148" />
+          </div>
         </div>
 
-        <p className="eyebrow reveal" style={{ '--d': '80ms' }}>
-          {profile.location}
-        </p>
-
-        <h1 className="reveal" style={{ '--d': '140ms' }}>
+        <h1 className="reveal" style={{ '--d': '100ms' }}>
           {profile.name}
         </h1>
 
-        <p className="role reveal" style={{ '--d': '200ms' }}>
+        <p className="role reveal" style={{ '--d': '170ms' }}>
           {profile.role}
         </p>
 
-        <nav className="actions reveal" style={{ '--d': '280ms' }} aria-label="Links">
+        <nav className="actions reveal" style={{ '--d': '250ms' }} aria-label="Links">
           {profile.links.map((link) => (
             <a
               key={link.href}

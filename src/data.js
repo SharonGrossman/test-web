@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Sharon Grossman',
-  role: 'Senior Software Engineer · Cyera',
-  location: 'Tel Aviv',
+  role: 'Senior Software Engineer',
   links: [
     {
       label: 'Code',
