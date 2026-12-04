@@ -1,112 +1,77 @@
-import styled from 'styled-components';
-import {Github} from './Github';
-import {Linkedin} from './Linkedin';
-import {Medium} from './Medium';
-import Profile from './profilepic.png';
-import { ButtonUnstyled  } from '@mui/core';
-import { Link } from '@mui/material';
+import { useEffect, useRef, useState } from 'react';
+import portrait from './assets/sharon.jpg';
+import { profile } from './data';
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  justify-content: center;
-  align-items: center;
-`;
+export default function App() {
+  const [ready, setReady] = useState(false);
+  const stageRef = useRef(null);
 
-const ColumnContainer = styled.div`
-display: flex;
-flex-direction: column;
-  justify-content: center;
-  align-items: center;
-`
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-const RowContainer = styled.div`
-        justify-content: center;
-        align-items: center;
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  height: 100%;
-  white-space: pre-wrap;
-`;
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
 
-const Text = styled.span`
-font-family: 'Poppins', sans-serif;
-font-size: 25px;
-font-weight: 900;
-  color: white;
-  margin-bottom: 15px;
-`;
+    const onMove = (event) => {
+      const rect = stage.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      stage.style.setProperty('--mx', `${x}%`);
+      stage.style.setProperty('--my', `${y}%`);
+    };
 
-const SmallerText = styled.span`
-  font-size: 25px;
-  color:white;
-`
+    stage.addEventListener('pointermove', onMove);
+    return () => stage.removeEventListener('pointermove', onMove);
+  }, []);
 
-const Name = styled.span`
-font-family: 'Poppins', sans-serif;
-font-size: 54px;
-  color: white;
-  font-weight: bolder;
-  margin-bottom: 15px;
-`;
+  return (
+    <div
+      ref={stageRef}
+      className={`stage${ready ? ' is-ready' : ''}`}
+      style={{ '--mx': '50%', '--my': '40%' }}
+    >
+      <div className="mesh" aria-hidden="true" />
+      <div className="orb orb--a" aria-hidden="true" />
+      <div className="orb orb--b" aria-hidden="true" />
+      <div className="orb orb--c" aria-hidden="true" />
+      <div className="spotlight" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
 
-const ProfilePic = styled.img`
-  height: 30%;
-  width: 30%;
-  border-radius: 50%;
-  margin-bottom: 35px;
-`
+      <main className="card">
+        <div className="portrait reveal" style={{ '--d': '0ms' }}>
+          <img src={portrait} alt="" width="148" height="148" />
+        </div>
 
-const CustomButton = styled(ButtonUnstyled)`
-  font-family: 'Poppins', sans-serif;
-  font-weight: 0;
-  font-size: 0.875rem;
-  background-color: inherit;
-  padding: 12px 24px;
-  border-radius: 25px;
-  margin: 10px;
-  color: white;
-  transition: all 150ms ease;
-  cursor: pointer;
-  border: none;
+        <p className="eyebrow reveal" style={{ '--d': '80ms' }}>
+          {profile.location}
+        </p>
 
-  &:hover {
-    background-color: #0d0d0d;
-  }
-`;
+        <h1 className="reveal" style={{ '--d': '140ms' }}>
+          {profile.name}
+        </h1>
 
-export default () => (
-    <Container>
-        <RowContainer>
-            <ColumnContainer>
-            <ProfilePic src={Profile}/>
-                <Name>{`Hello, I'm Sharon Grossman!`}</Name>
-                <Text>{`Senior Software Engineer & Open Source Enthusiast`}</Text>                
-                <RowContainer>
-                <CustomButton target="_blank" component={Link} href={'https://github.com/sharongrossman'}>
-                  <RowContainer>
-                  <Github/>
-                  <SmallerText>{'Code'}</SmallerText>
-                  </RowContainer>
-                  </CustomButton>
+        <p className="role reveal" style={{ '--d': '200ms' }}>
+          {profile.role}
+        </p>
 
-                  <CustomButton target="_blank" component={Link} href={'https://sharongrossman.medium.com'}>
-                  <RowContainer>
-                  <Medium/>
-                  <SmallerText>{'Blog'}</SmallerText>
-                  </RowContainer>
-                  </CustomButton>
-                  <CustomButton target="_blank" component={Link} href={'https://www.linkedin.com/in/sharon-grossman/'}>
-                  <RowContainer>
-                  <Linkedin/>
-                  <SmallerText>{'Resume'}</SmallerText>
-                  </RowContainer>
-                  </CustomButton>
-                </RowContainer>
-            </ColumnContainer>
-        </RowContainer>
-    </Container>
-)
+        <nav className="actions reveal" style={{ '--d': '280ms' }} aria-label="Links">
+          {profile.links.map((link) => (
+            <a
+              key={link.href}
+              className="action"
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="action__label">{link.label}</span>
+              <span className="action__hint">{link.hint}</span>
+            </a>
+          ))}
+        </nav>
+      </main>
+    </div>
+  );
+}
