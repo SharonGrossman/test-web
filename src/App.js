@@ -42,16 +42,7 @@ export default function App() {
 
       <main className="card">
         <div className="portrait reveal" style={{ '--d': '0ms' }}>
-          <svg className="orbit" viewBox="0 0 160 160" aria-hidden="true">
-            <circle className="orbit__track" cx="80" cy="80" r="74" />
-            <circle className="orbit__dash orbit__dash--a" cx="80" cy="80" r="74" />
-            <circle className="orbit__dash orbit__dash--b" cx="80" cy="80" r="66" />
-            <circle className="orbit__dot orbit__dot--a" cx="80" cy="6" r="4" />
-            <circle className="orbit__dot orbit__dot--b" cx="80" cy="14" r="3" />
-          </svg>
-          <div className="portrait__photo">
-            <img src={portrait} alt="" width="148" height="148" />
-          </div>
+          <img src={portrait} alt="" width="148" height="148" />
         </div>
 
         <h1 className="reveal" style={{ '--d': '100ms' }}>
@@ -62,7 +53,13 @@ export default function App() {
           {profile.role}
         </p>
 
-        <nav className="actions reveal" style={{ '--d': '250ms' }} aria-label="Links">
+        <ul className="skills reveal" style={{ '--d': '210ms' }}>
+          {profile.skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+
+        <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
           {profile.links.map((link) => (
             <a
               key={link.href}
@@ -71,6 +68,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
+              <span className="action__sheen" aria-hidden="true" />
               <span className="action__label">{link.label}</span>
               <span className="action__hint">{link.hint}</span>
             </a>

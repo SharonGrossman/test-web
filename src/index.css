@@ -189,91 +189,21 @@ a {
 }
 
 .portrait {
-  position: relative;
-  width: 10.5rem;
-  height: 10.5rem;
-  margin: 0 auto 1.5rem;
-}
-
-.orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.orbit__track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.14);
-  stroke-width: 1.25;
-}
-
-.orbit__dash {
-  fill: none;
-  stroke-linecap: round;
-  transform-origin: 80px 80px;
-}
-
-.orbit__dash--a {
-  stroke: var(--accent);
-  stroke-width: 2.4;
-  stroke-dasharray: 52 210;
-  animation: orbit-spin 8s linear infinite;
-  opacity: 1;
-}
-
-.orbit__dash--b {
-  stroke: var(--ember);
-  stroke-width: 1.8;
-  stroke-dasharray: 34 185;
-  animation: orbit-spin-rev 12s linear infinite;
-  opacity: 0.9;
-}
-
-.orbit__dot {
-  fill: var(--accent);
-  transform-origin: 80px 80px;
-}
-
-.orbit__dot--a {
-  animation: orbit-spin 8s linear infinite;
-  filter: drop-shadow(0 0 8px rgba(110, 231, 216, 0.85));
-}
-
-.orbit__dot--b {
-  fill: var(--ember);
-  animation: orbit-spin-rev 12s linear infinite;
-  filter: drop-shadow(0 0 7px rgba(232, 121, 106, 0.8));
-}
-
-@keyframes orbit-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-spin-rev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-.portrait__photo {
-  position: absolute;
-  inset: 12px;
+  width: 8.75rem;
+  height: 8.75rem;
+  margin: 0 auto 1.4rem;
   border-radius: 50%;
   overflow: hidden;
-  background: #111;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
 
-.portrait__photo img {
+.portrait img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 18%;
 }
 
 h1 {
@@ -285,9 +215,36 @@ h1 {
 }
 
 .role {
-  margin: 0 0 1.7rem;
+  margin: 0 0 0.95rem;
   color: var(--muted);
   font-size: 1.02rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1.55rem;
+  padding: 0;
+}
+
+.skills li {
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 231, 216, 0.28);
+  background: rgba(110, 231, 216, 0.1);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.skills li:last-child {
+  border-color: rgba(232, 121, 106, 0.3);
+  background: rgba(232, 121, 106, 0.12);
+  color: #f0a397;
 }
 
 .actions {
@@ -306,41 +263,89 @@ h1 {
   min-height: 4.4rem;
   padding: 0.85rem 0.6rem;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(10, 12, 18, 0.92), rgba(10, 12, 18, 0.92)) padding-box,
+    linear-gradient(
+      120deg,
+      rgba(110, 231, 216, 0.15),
+      rgba(255, 255, 255, 0.22),
+      rgba(232, 121, 106, 0.2),
+      rgba(110, 231, 216, 0.15)
+    ) border-box;
+  background-size: auto, 220% 220%;
+  animation: border-flow 7s ease infinite;
   overflow: hidden;
   transition:
     transform 220ms var(--ease),
-    border-color 220ms ease,
-    background 220ms ease,
-    box-shadow 220ms ease;
+    box-shadow 220ms ease,
+    filter 220ms ease;
 }
 
-.action::before {
-  content: '';
+.action:nth-child(2) {
+  animation-delay: -2.2s;
+}
+
+.action:nth-child(3) {
+  animation-delay: -4.4s;
+}
+
+@keyframes border-flow {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
+  100% {
+    background-position: 0 0, 0% 50%;
+  }
+}
+
+.action__sheen {
   position: absolute;
-  inset: 0;
+  inset: -40% auto -40% -40%;
+  width: 45%;
   background: linear-gradient(
-    135deg,
-    rgba(110, 231, 216, 0.16),
-    rgba(232, 121, 106, 0.1)
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
   );
-  opacity: 0;
-  transition: opacity 220ms ease;
+  transform: skewX(-18deg);
+  animation: sheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.action:nth-child(2) .action__sheen {
+  animation-delay: -1.6s;
+}
+
+.action:nth-child(3) .action__sheen {
+  animation-delay: -3.2s;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    left: -45%;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
 }
 
 .action:hover,
 .action:focus-visible {
   transform: translateY(-4px) scale(1.02);
-  border-color: rgba(110, 231, 216, 0.45);
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+  filter: brightness(1.08);
   outline: none;
-}
-
-.action:hover::before,
-.action:focus-visible::before {
-  opacity: 1;
 }
 
 .action__label,
@@ -379,8 +384,8 @@ h1 {
   }
 
   .portrait {
-    width: 8.5rem;
-    height: 8.5rem;
+    width: 7.5rem;
+    height: 7.5rem;
   }
 
   .actions {
@@ -398,10 +403,9 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .mesh,
   .orb,
-  .orbit__dash,
-  .orbit__dot,
-  .reveal,
-  .action {
+  .action,
+  .action__sheen,
+  .reveal {
     animation: none !important;
     transition: none !important;
   }
