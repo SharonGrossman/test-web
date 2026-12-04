@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import portrait from './assets/sharon.jpg';
 import { profile } from './data';
+import { IconGitHub, IconWriting, IconLinkedIn } from './icons';
+
+const ICONS = {
+  github: IconGitHub,
+  writing: IconWriting,
+  linkedin: IconLinkedIn,
+};
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -41,28 +48,28 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
 
       <main className="card">
-        <span className="card__sheen" aria-hidden="true" />
-        <div className="card__inner">
-          <div className="portrait reveal" style={{ '--d': '0ms' }}>
-            <img src={portrait} alt="" width="148" height="148" />
-          </div>
+        <div className="portrait reveal" style={{ '--d': '0ms' }}>
+          <img src={portrait} alt="" width="148" height="148" />
+        </div>
 
-          <h1 className="reveal" style={{ '--d': '100ms' }}>
-            {profile.name}
-          </h1>
+        <h1 className="reveal" style={{ '--d': '100ms' }}>
+          {profile.name}
+        </h1>
 
-          <p className="role reveal" style={{ '--d': '170ms' }}>
-            {profile.role}
-          </p>
+        <p className="role reveal" style={{ '--d': '170ms' }}>
+          {profile.role}
+        </p>
 
-          <ul className="skills reveal" style={{ '--d': '210ms' }}>
-            {profile.skills.map((skill) => (
-              <li key={skill}>{skill}</li>
-            ))}
-          </ul>
+        <ul className="skills reveal" style={{ '--d': '210ms' }}>
+          {profile.skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
 
-          <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
-            {profile.links.map((link) => (
+        <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
+          {profile.links.map((link) => {
+            const Icon = ICONS[link.icon];
+            return (
               <a
                 key={link.href}
                 className="action"
@@ -70,12 +77,12 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
+                {Icon ? <Icon /> : null}
                 <span className="action__label">{link.label}</span>
-                <span className="action__hint">{link.hint}</span>
               </a>
-            ))}
-          </nav>
-        </div>
+            );
+          })}
+        </nav>
       </main>
     </div>
   );
