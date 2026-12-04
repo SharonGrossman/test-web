@@ -1,7 +1,12 @@
 export const profile = {
   name: 'Sharon Grossman',
   role: 'Senior Software Engineer',
-  skills: ['Platform architecture', 'AI engineering'],
+  taglines: [
+    'building platforms that last',
+    'shipping AI into product',
+    'designing systems teams run',
+    'writing down the hard parts',
+  ],
   links: [
     {
       label: 'Code',

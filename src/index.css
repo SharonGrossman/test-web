@@ -214,37 +214,62 @@ h1 {
   line-height: 1.05;
 }
 
+.whoami {
+  margin: 0 0 0.55rem;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
 .role {
-  margin: 0 0 0.95rem;
+  margin: 0 0 0.85rem;
   color: var(--muted);
   font-size: 1.02rem;
 }
 
-.skills {
+.terminal {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  list-style: none;
-  margin: 0 0 1.55rem;
-  padding: 0;
-}
-
-.skills li {
-  padding: 0.42rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid rgba(110, 231, 216, 0.28);
-  background: rgba(110, 231, 216, 0.1);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 500;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  width: min(100%, 28ch);
+  min-height: 1.6rem;
+  margin: 0 auto 1.55rem;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.92rem;
   letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-align: left;
 }
 
-.skills li:last-child {
-  border-color: rgba(232, 121, 106, 0.3);
-  background: rgba(232, 121, 106, 0.12);
-  color: #f0a397;
+.terminal__prompt {
+  color: var(--accent-dim);
+  font-weight: 500;
+}
+
+.terminal__text {
+  white-space: pre;
+}
+
+.terminal__caret {
+  width: 0.48em;
+  height: 1.05em;
+  margin-left: 0.05rem;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(110, 231, 216, 0.35);
+  animation: caret-blink 1s step-end infinite;
+}
+
+.terminal__caret.is-idle {
+  animation-duration: 1s;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .actions {
@@ -327,7 +352,8 @@ h1 {
   .mesh,
   .orb,
   .reveal,
-  .action {
+  .action,
+  .terminal__caret {
     animation: none !important;
     transition: none !important;
   }
@@ -336,5 +362,9 @@ h1 {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+
+  .terminal__caret {
+    opacity: 1;
   }
 }

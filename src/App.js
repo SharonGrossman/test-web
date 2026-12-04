@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import portrait from './assets/sharon.jpg';
 import { profile } from './data';
 import { IconGitHub, IconMedium, IconLinkedIn } from './icons';
+import TerminalLine from './TerminalLine';
 
 const ICONS = {
   github: IconGitHub,
@@ -52,6 +53,10 @@ export default function App() {
           <img src={portrait} alt="" width="148" height="148" />
         </div>
 
+        <p className="whoami reveal" style={{ '--d': '60ms' }}>
+          ~ whoami
+        </p>
+
         <h1 className="reveal" style={{ '--d': '100ms' }}>
           {profile.name}
         </h1>
@@ -60,13 +65,11 @@ export default function App() {
           {profile.role}
         </p>
 
-        <ul className="skills reveal" style={{ '--d': '210ms' }}>
-          {profile.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
+        <div className="reveal" style={{ '--d': '220ms' }}>
+          <TerminalLine lines={profile.taglines} />
+        </div>
 
-        <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
+        <nav className="actions reveal" style={{ '--d': '280ms' }} aria-label="Links">
           {profile.links.map((link) => {
             const Icon = ICONS[link.icon];
             return (
