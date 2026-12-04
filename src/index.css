@@ -205,8 +205,8 @@ a {
 
 .orbit__track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 1;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.25;
 }
 
 .orbit__dash {
@@ -217,18 +217,18 @@ a {
 
 .orbit__dash--a {
   stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-dasharray: 42 220;
-  animation: orbit-spin 9s linear infinite;
-  opacity: 0.9;
+  stroke-width: 2.4;
+  stroke-dasharray: 52 210;
+  animation: orbit-spin 8s linear infinite;
+  opacity: 1;
 }
 
 .orbit__dash--b {
   stroke: var(--ember);
-  stroke-width: 1.2;
-  stroke-dasharray: 28 190;
-  animation: orbit-spin-rev 13s linear infinite;
-  opacity: 0.7;
+  stroke-width: 1.8;
+  stroke-dasharray: 34 185;
+  animation: orbit-spin-rev 12s linear infinite;
+  opacity: 0.9;
 }
 
 .orbit__dot {
@@ -237,14 +237,16 @@ a {
 }
 
 .orbit__dot--a {
-  animation: orbit-spin 9s linear infinite;
-  filter: drop-shadow(0 0 6px rgba(110, 231, 216, 0.7));
+  r: 4;
+  animation: orbit-spin 8s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(110, 231, 216, 0.85));
 }
 
 .orbit__dot--b {
+  r: 3;
   fill: var(--ember);
-  animation: orbit-spin-rev 13s linear infinite;
-  filter: drop-shadow(0 0 5px rgba(232, 121, 106, 0.65));
+  animation: orbit-spin-rev 12s linear infinite;
+  filter: drop-shadow(0 0 7px rgba(232, 121, 106, 0.8));
 }
 
 @keyframes orbit-spin {
