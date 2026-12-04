@@ -31,7 +31,7 @@ export default function App() {
     <div
       ref={stageRef}
       className={`stage${ready ? ' is-ready' : ''}`}
-      style={{ '--mx': '50%', '--my': '40%' }}
+      style={{ '--mx': '50%', '--my': '42%' }}
     >
       <div className="mesh" aria-hidden="true" />
       <div className="orb orb--a" aria-hidden="true" />
@@ -41,36 +41,41 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
 
       <main className="card">
-        <div className="portrait reveal" style={{ '--d': '0ms' }}>
-          <img src={portrait} alt="" width="148" height="148" />
+        <span className="card__sheen" aria-hidden="true" />
+        <div className="card__inner">
+          <div className="portrait reveal" style={{ '--d': '0ms' }}>
+            <img src={portrait} alt="" width="148" height="148" />
+          </div>
+
+          <h1 className="reveal" style={{ '--d': '100ms' }}>
+            {profile.name}
+          </h1>
+
+          <p className="role reveal" style={{ '--d': '170ms' }}>
+            {profile.role}
+          </p>
+
+          <ul className="skills reveal" style={{ '--d': '210ms' }}>
+            {profile.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+
+          <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
+            {profile.links.map((link) => (
+              <a
+                key={link.href}
+                className="action"
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="action__label">{link.label}</span>
+                <span className="action__hint">{link.hint}</span>
+              </a>
+            ))}
+          </nav>
         </div>
-
-        <p className="eyebrow reveal" style={{ '--d': '80ms' }}>
-          {profile.location}
-        </p>
-
-        <h1 className="reveal" style={{ '--d': '140ms' }}>
-          {profile.name}
-        </h1>
-
-        <p className="role reveal" style={{ '--d': '200ms' }}>
-          {profile.role}
-        </p>
-
-        <nav className="actions reveal" style={{ '--d': '280ms' }} aria-label="Links">
-          {profile.links.map((link) => (
-            <a
-              key={link.href}
-              className="action"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="action__label">{link.label}</span>
-              <span className="action__hint">{link.hint}</span>
-            </a>
-          ))}
-        </nav>
       </main>
     </div>
   );
