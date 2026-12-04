@@ -5,17 +5,17 @@ export const profile = {
   links: [
     {
       label: 'Code',
-      hint: 'GitHub',
+      icon: 'github',
       href: 'https://github.com/SharonGrossman',
     },
     {
       label: 'Writing',
-      hint: 'Essay & blog',
+      icon: 'writing',
       href: 'https://www.cyera.com/blog/why-the-teams-doing-the-work-should-build-your-ai-roadmap',
     },
     {
       label: 'Resume',
-      hint: 'LinkedIn',
+      icon: 'linkedin',
       href: 'https://www.linkedin.com/in/sharon-grossman/',
     },
   ],
