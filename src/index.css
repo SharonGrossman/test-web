@@ -56,15 +56,15 @@ a {
   background:
     conic-gradient(
       from 180deg at 50% 50%,
-      rgba(45, 226, 230, 0.2),
-      rgba(94, 242, 164, 0.16),
-      rgba(255, 77, 109, 0.2),
-      rgba(255, 193, 77, 0.16),
-      rgba(45, 226, 230, 0.2)
+      rgba(45, 226, 230, 0.55),
+      rgba(94, 242, 164, 0.4),
+      rgba(255, 77, 109, 0.5),
+      rgba(255, 193, 77, 0.42),
+      rgba(45, 226, 230, 0.55)
     );
-  filter: blur(60px) saturate(1.2);
+  filter: blur(50px) saturate(1.45);
   animation: mesh-spin 28s linear infinite;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 @keyframes mesh-spin {
@@ -86,7 +86,7 @@ a {
   height: min(42vw, 28rem);
   top: -8%;
   left: -6%;
-  background: radial-gradient(circle, rgba(45, 226, 230, 0.55), transparent 70%);
+  background: radial-gradient(circle, rgba(45, 226, 230, 0.8), transparent 70%);
   animation: drift-a 12s ease-in-out infinite alternate;
 }
 
@@ -95,7 +95,7 @@ a {
   height: min(38vw, 24rem);
   right: -4%;
   top: 18%;
-  background: radial-gradient(circle, rgba(94, 242, 164, 0.42), transparent 70%);
+  background: radial-gradient(circle, rgba(94, 242, 164, 0.7), transparent 70%);
   animation: drift-b 15s ease-in-out infinite alternate;
 }
 
@@ -104,7 +104,7 @@ a {
   height: min(44vw, 30rem);
   left: 28%;
   bottom: -16%;
-  background: radial-gradient(circle, rgba(255, 77, 109, 0.42), transparent 70%);
+  background: radial-gradient(circle, rgba(255, 77, 109, 0.72), transparent 70%);
   animation: drift-c 17s ease-in-out infinite alternate;
 }
 
@@ -266,8 +266,8 @@ h1 {
   min-height: 4.4rem;
   padding: 0.85rem 0.6rem;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
   transition:
     transform 220ms var(--ease),
@@ -317,7 +317,7 @@ h1 {
 }
 
 .action__hint {
-  color: var(--faint);
+  color: rgba(247, 244, 239, 0.62);
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
