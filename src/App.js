@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import portrait from './assets/sharon.jpg';
 import { profile } from './data';
-import { IconGitHub, IconWriting, IconLinkedIn } from './icons';
+import { IconGitHub, IconMedium, IconLinkedIn } from './icons';
 
 const ICONS = {
   github: IconGitHub,
-  writing: IconWriting,
+  medium: IconMedium,
   linkedin: IconLinkedIn,
 };
 
