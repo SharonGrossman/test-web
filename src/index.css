@@ -161,20 +161,20 @@ a {
   z-index: 3;
   width: min(100%, 34rem);
   border-radius: 1.75rem;
-  padding: 1px;
+  padding: 1.5px;
   border: 1px solid transparent;
   background:
     linear-gradient(rgba(6, 8, 14, 0.88), rgba(6, 8, 14, 0.88)) padding-box,
     linear-gradient(
       120deg,
-      rgba(110, 231, 216, 0.15),
-      rgba(255, 255, 255, 0.38),
-      rgba(232, 121, 106, 0.28),
-      rgba(110, 231, 216, 0.2),
-      rgba(255, 255, 255, 0.12)
+      rgba(110, 231, 216, 0.75),
+      rgba(255, 255, 255, 0.55),
+      rgba(232, 121, 106, 0.7),
+      rgba(110, 231, 216, 0.55),
+      rgba(255, 255, 255, 0.25)
     ) border-box;
   background-size: auto, 240% 240%;
-  animation: border-flow 8s ease infinite;
+  animation: border-flow 6s ease infinite;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
