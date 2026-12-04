@@ -41,39 +41,41 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
 
       <main className="card">
-        <div className="portrait reveal" style={{ '--d': '0ms' }}>
-          <img src={portrait} alt="" width="148" height="148" />
+        <span className="card__sheen" aria-hidden="true" />
+        <div className="card__inner">
+          <div className="portrait reveal" style={{ '--d': '0ms' }}>
+            <img src={portrait} alt="" width="148" height="148" />
+          </div>
+
+          <h1 className="reveal" style={{ '--d': '100ms' }}>
+            {profile.name}
+          </h1>
+
+          <p className="role reveal" style={{ '--d': '170ms' }}>
+            {profile.role}
+          </p>
+
+          <ul className="skills reveal" style={{ '--d': '210ms' }}>
+            {profile.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+
+          <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
+            {profile.links.map((link) => (
+              <a
+                key={link.href}
+                className="action"
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="action__label">{link.label}</span>
+                <span className="action__hint">{link.hint}</span>
+              </a>
+            ))}
+          </nav>
         </div>
-
-        <h1 className="reveal" style={{ '--d': '100ms' }}>
-          {profile.name}
-        </h1>
-
-        <p className="role reveal" style={{ '--d': '170ms' }}>
-          {profile.role}
-        </p>
-
-        <ul className="skills reveal" style={{ '--d': '210ms' }}>
-          {profile.skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
-
-        <nav className="actions reveal" style={{ '--d': '260ms' }} aria-label="Links">
-          {profile.links.map((link) => (
-            <a
-              key={link.href}
-              className="action"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="action__sheen" aria-hidden="true" />
-              <span className="action__label">{link.label}</span>
-              <span className="action__hint">{link.hint}</span>
-            </a>
-          ))}
-        </nav>
       </main>
     </div>
   );
