@@ -10,8 +10,8 @@ export const profile = {
     },
     {
       label: 'Writing',
-      icon: 'writing',
-      href: 'https://www.cyera.com/blog/why-the-teams-doing-the-work-should-build-your-ai-roadmap',
+      icon: 'medium',
+      href: 'https://sharongrossman.medium.com/',
     },
     {
       label: 'Resume',
