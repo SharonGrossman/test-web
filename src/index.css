@@ -229,17 +229,19 @@ h1 {
 }
 
 .terminal {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.55rem;
+  width: min(100%, 28ch);
   min-height: 1.6rem;
-  margin: 0 0 1.55rem;
+  margin: 0 auto 1.55rem;
   color: var(--ink);
   font-family: var(--mono);
   font-size: 0.92rem;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  text-align: left;
 }
 
 .terminal__prompt {
