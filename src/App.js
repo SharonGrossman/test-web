@@ -46,8 +46,8 @@ export default function App() {
             <circle className="orbit__track" cx="80" cy="80" r="74" />
             <circle className="orbit__dash orbit__dash--a" cx="80" cy="80" r="74" />
             <circle className="orbit__dash orbit__dash--b" cx="80" cy="80" r="66" />
-            <circle className="orbit__dot orbit__dot--a" cx="80" cy="6" r="3.2" />
-            <circle className="orbit__dot orbit__dot--b" cx="80" cy="14" r="2.2" />
+            <circle className="orbit__dot orbit__dot--a" cx="80" cy="6" r="4" />
+            <circle className="orbit__dot orbit__dot--b" cx="80" cy="14" r="3" />
           </svg>
           <div className="portrait__photo">
             <img src={portrait} alt="" width="148" height="148" />

@@ -237,13 +237,11 @@ a {
 }
 
 .orbit__dot--a {
-  r: 4;
   animation: orbit-spin 8s linear infinite;
   filter: drop-shadow(0 0 8px rgba(110, 231, 216, 0.85));
 }
 
 .orbit__dot--b {
-  r: 3;
   fill: var(--ember);
   animation: orbit-spin-rev 12s linear infinite;
   filter: drop-shadow(0 0 7px rgba(232, 121, 106, 0.8));
