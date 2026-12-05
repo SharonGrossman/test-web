@@ -233,7 +233,7 @@ h1 {
   align-items: center;
   justify-content: flex-start;
   gap: 0.55rem;
-  width: min(100%, 28ch);
+  width: min(100%, 34ch);
   min-height: 1.6rem;
   margin: 0 auto 1.55rem;
   color: var(--ink);
