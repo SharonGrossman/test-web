@@ -8,7 +8,7 @@ function prefersReducedMotion() {
 }
 
 function typeDelay() {
-  return 55 + Math.floor(Math.random() * 50);
+  return 22 + Math.floor(Math.random() * 18);
 }
 
 export default function TerminalLine({ lines }) {
@@ -40,7 +40,7 @@ export default function TerminalLine({ lines }) {
 
       if (mode === 'wait') {
         mode = 'type';
-        schedule(tick, 700);
+        schedule(tick, 280);
         return;
       }
 
@@ -54,27 +54,27 @@ export default function TerminalLine({ lines }) {
         }
         mode = 'hold';
         setDone(true);
-        schedule(tick, 2200);
+        schedule(tick, 900);
         return;
       }
 
       if (mode === 'hold') {
         mode = 'delete';
         setDone(false);
-        schedule(tick, 28);
+        schedule(tick, 14);
         return;
       }
 
       if (value.length > 0) {
         value = value.slice(0, -1);
         setText(value);
-        schedule(tick, 28);
+        schedule(tick, 14);
         return;
       }
 
       index += 1;
       mode = 'type';
-      schedule(tick, 180);
+      schedule(tick, 60);
     };
 
     tick();
