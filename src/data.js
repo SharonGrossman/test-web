@@ -13,6 +13,15 @@ export const profile = {
     'hiring and leading teams',
     'writing down the hard parts',
   ],
+  stack: [
+    { label: 'typescript', tone: 'teal' },
+    { label: 'react', tone: 'blue' },
+    { label: 'node', tone: 'green' },
+    { label: 'kubernetes', tone: 'yellow' },
+    { label: 'terraform', tone: 'aqua' },
+    { label: 'aws', tone: 'orange' },
+    { label: 'llm', tone: 'pink' },
+  ],
   links: [
     {
       label: 'Code',

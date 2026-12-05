@@ -3,6 +3,7 @@ import portrait from './assets/sharon.jpg';
 import { profile } from './data';
 import { IconGitHub, IconMedium, IconLinkedIn } from './icons';
 import TerminalLine from './TerminalLine';
+import LocalTime from './LocalTime';
 
 const ICONS = {
   github: IconGitHub,
@@ -69,7 +70,15 @@ export default function App() {
           <TerminalLine lines={profile.taglines} />
         </div>
 
-        <nav className="actions reveal" style={{ '--d': '280ms' }} aria-label="Links">
+        <ul className="stack reveal" style={{ '--d': '250ms' }} aria-label="Stack">
+          {profile.stack.map((item) => (
+            <li key={item.label} className={`stack__chip stack__chip--${item.tone}`}>
+              {item.label}
+            </li>
+          ))}
+        </ul>
+
+        <nav className="actions reveal" style={{ '--d': '290ms' }} aria-label="Links">
           {profile.links.map((link) => {
             const Icon = ICONS[link.icon];
             return (
@@ -86,6 +95,10 @@ export default function App() {
             );
           })}
         </nav>
+
+        <div className="reveal" style={{ '--d': '340ms' }}>
+          <LocalTime />
+        </div>
       </main>
     </div>
   );
