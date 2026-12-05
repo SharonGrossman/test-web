@@ -88,9 +88,10 @@ export default function App() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
+                aria-label={link.label}
+                title={link.label}
               >
                 {Icon ? <Icon /> : null}
-                <span className="action__label">{link.label}</span>
               </a>
             );
           })}
