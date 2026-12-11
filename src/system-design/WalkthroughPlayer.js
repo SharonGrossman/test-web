@@ -144,9 +144,7 @@ export default function WalkthroughPlayer({ exercise }) {
     <section className="sd-player" aria-labelledby="walkthrough-title" onKeyDown={onKeyDown}>
       <div className="sd-player__head">
         <h2 id="walkthrough-title">Walkthrough</h2>
-        <p>
-          Two modes. The briefing is how the round is introduced. The solution mode plays the naive AI default, then the staff-level flow. Voiceover is off until you turn it on.
-        </p>
+        <p>Briefing, then the naive draft against the staff flow. Voiceover stays off.</p>
       </div>
 
       <div className="sd-tabs" role="tablist" aria-label="Walkthrough mode">

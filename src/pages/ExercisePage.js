@@ -22,7 +22,7 @@ function Rubric({ rows, seniority }) {
         </article>
       ))}
       <p className="sd-note">
-        Target seniority for this kit is {seniority}. Anchor 3 is the senior hire bar. Anchor 4 is the staff hire bar. On the mid-senior kit, a hire looks like a consistent 2 with flashes of 3.
+        Target: {seniority}. 3 is senior. 4 is staff. Mid-senior hire: a solid 2 with flashes of 3.
       </p>
     </div>
   );
@@ -85,11 +85,7 @@ export default function ExercisePage({ exercise }) {
             <a className="sd-download" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
               Download candidate PDF
             </a>
-            <p>
-              The PDF is the opening packet only: scenario, starter, constraints, and the ask.
-              {exercise.incidents ? ' Brownfield packets also include the incident log.' : ' Live twists are not in the file.'}
-              {' '}No solution, no rubric, no planted flaws.
-            </p>
+            <p>Opening packet only. Twists and the solution stay on this page.</p>
           </div>
         </header>
 
@@ -97,7 +93,7 @@ export default function ExercisePage({ exercise }) {
 
         <section className="sd-block" aria-labelledby="cheat">
           <h2 id="cheat">Interviewer cheat sheet</h2>
-          <p className="sd-note">Not in the candidate PDF. Read the twists and the proposal out loud. Do not send them ahead.</p>
+          <p className="sd-note">Not in the PDF.</p>
 
           <h3>Minute by minute</h3>
           <ol className="sd-pace">
@@ -125,7 +121,7 @@ export default function ExercisePage({ exercise }) {
           ) : (
             <>
               <h3>What the assistant tends to draft</h3>
-              <p>Let them use an assistant. The failure mode to listen for is the naive path in the solution walkthrough: a clean diagram that skips the constraint you are about to change.</p>
+              <p>Listen for the naive path in the walkthrough.</p>
             </>
           )}
 
@@ -167,7 +163,6 @@ export default function ExercisePage({ exercise }) {
 
         <section className="sd-block" aria-labelledby="solution">
           <h2 id="solution">Worked reference solution</h2>
-          <p>One defensible design, not the only one. The point is the decision and the evidence, not the box count.</p>
 
           <h3>Architecture</h3>
           <ul>
@@ -210,7 +205,7 @@ export default function ExercisePage({ exercise }) {
               </li>
             ))}
           </ul>
-          <p className="sd-note">The scenario, the incidents, and the AI proposal are invented for this kit.</p>
+          <p className="sd-note">Invented scenario.</p>
         </section>
 
         <nav className="sd-pager" aria-label="Kits">

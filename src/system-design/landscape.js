@@ -5,7 +5,7 @@ export const companies = [
     format: 'Design with a built-in assistant',
     href: 'https://www.metacareers.com/hiring-process/',
     source: 'Meta Careers, hiring process',
-    text: 'Design interviews run in CoderPad with Mermaid, with the same built-in assistant as the coding interview. Outside tools are not allowed. Candidates are expected to use the assistant. Meta\'s own line: "Design interviews will be conducted in CoderPad with Mermaid Markdown with the same AI assistant available in the coding interview."',
+    text: 'Design interviews run in CoderPad with Mermaid and the same built-in assistant as coding. Outside tools are not allowed.',
     note: 'Candidates told Hello Interview the in-room assistant was "significantly less helpful" than in practice (candidate-reported).',
     noteHref: 'https://www.hellointerview.com/blog/meta-ai-enabled-coding',
   },
@@ -15,7 +15,7 @@ export const companies = [
     format: 'Greenfield, then a prototype',
     href: 'https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents',
     source: 'Applied Intuition engineering blog, 22 Jul 2026',
-    text: 'They kept a 45 minute phone screen with no AI. Onsite is a 45 minute system design question, usually from a real problem at the company, then two hours to build a working prototype of that design with any model, then a panel that defends the decisions.',
+    text: '45 minutes of system design, then two hours to prototype that design with any model, then a panel defense.',
   },
   {
     name: 'Sierra',
@@ -23,7 +23,7 @@ export const companies = [
     format: 'System design phone screen',
     href: 'https://sierra.ai/blog/the-ai-native-interview',
     source: 'Sierra, 22 Apr 2026',
-    text: 'Sierra replaced its coding phone screen with a system design interview. Their line: "The harder, more relevant, problem is getting it into production in a scalable way." They are also piloting a debugging round on a draft PR. They note the amount of AI in that round is still open, because new models can zero-shot many fixes.',
+    text: 'Replaced the coding phone screen with system design: "The harder, more relevant, problem is getting it into production in a scalable way."',
   },
   {
     name: 'Coinbase',
@@ -31,7 +31,7 @@ export const companies = [
     format: 'System design with AI, early testing',
     href: 'https://www.coinbase.com/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding',
     source: 'Coinbase, 13 Jul 2026',
-    text: 'On classic prompts: "Any competent engineer can ask an AI assistant for a reference architecture for any of those problems and receive a defensible, technically accurate answer in under a minute." "System design with AI" is marked Early Testing: "The scarce resource in system design is no longer pattern recall; it\'s the taste and judgment to know which constraints matter, which tradeoffs are real, and when to override what the model produces." They also say "we don\'t add rounds."',
+    text: 'A classic prompt now gets a defensible architecture in under a minute. "System design with AI" is early testing, and they do not add rounds.',
   },
   {
     name: 'DoorDash',
@@ -39,7 +39,7 @@ export const companies = [
     format: 'Brownfield-style working session',
     href: 'https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/',
     source: 'DoorDash, 19 Mar 2026',
-    text: 'This one is a coding round, not system design. DoorDash replaced coding rounds with a 60 minute AI-assisted session on starter code, in the candidate\'s own editor. Their three-service question "was too ambitious for a standard 60-minute interview." People lost 15 to 20 minutes just getting oriented. I treat that as a scope limit for these kits: the packet stays small, and it goes out ahead of the round.',
+    text: 'Coding, not system design. Their three-service question "was too ambitious for a standard 60-minute interview." Keep these packets small and send them ahead.',
   },
   {
     name: 'Anthropic',
@@ -47,8 +47,8 @@ export const companies = [
     format: 'Design-doc review',
     href: 'https://sysdesignprep.com/guides/ai-interview-rounds',
     source: 'SysDesignPrep, The Forward Deployed, Aced',
-    text: 'Candidates report a round where "You are given a design document for a system that has important omissions or unsafe assumptions. Review it, identify the highest-risk defects, and propose a coherent revision." Replies say the document is an inference service (candidate-reported). That is a cousin of the brownfield kits here, not a format Anthropic has published as policy.',
-    note: 'Anthropic\'s own candidate guidance says take-homes and live interviews are done without AI "unless we indicate otherwise."',
+    text: 'Candidates report a design-doc review: find the highest-risk omissions and propose a coherent revision (candidate-reported).',
+    note: 'Anthropic\'s own guidance: live interviews are without AI "unless we indicate otherwise."',
     noteHref: 'https://www.anthropic.com/candidate-ai-guidance',
   },
 ];
@@ -56,30 +56,26 @@ export const companies = [
 export const prosCons = [
   {
     format: 'Greenfield',
-    lead: 'A fuzzy prompt and a blank page. You see framing, what they cut, and whether the design is still theirs after a constraint moves.',
+    lead: 'Blank page. You see what they frame, what they cut, and whether it survives a change.',
     pros: [
-      'Thinking from scratch is visible: what they frame, what they refuse, what they measure.',
-      'Constraint changes expose a memorized picture. Travis Boudreaux: "A memorized design survives the first constraint change, rarely the third."',
-      'Cheap to prepare, and easy to vary so last month\'s blog post is not the answer.',
+      'Boudreaux: "A memorized design survives the first constraint change, rarely the third."',
+      'Cheap to vary, so last month\'s diagram is not the answer.',
     ],
     cons: [
-      'Coinbase\'s failure mode is real: a model returns a defensible architecture in under a minute, and pattern reciters pass if you never push.',
-      'Without a change in constraints, a polished diagram is a weak signal. Eric Lubow: cost, operability, migration, and a data model that has to change "tend to show up only if you ask for them."',
-      'You are judging the end state. A migration\'s worst intermediate state never appears. Atlantean: "A greenfield design is evaluated on its end state. A migration is evaluated on its worst intermediate state."',
+      'Coinbase: a model returns a defensible architecture in under a minute if you never push.',
+      'Atlantean: a greenfield design is judged on its end state, so migration never shows up.',
     ],
   },
   {
     format: 'Brownfield',
-    lead: 'A running system, an incident log, and an AI proposal. You see what they verify, what they assume, and which suggestion they refuse.',
+    lead: 'A running system, a log, and an AI proposal. You see what they check and what they refuse.',
     pros: [
-      'Close to senior and staff work, which is mostly changing a system that already has history.',
-      'The log is evidence. "What did you verify, and what is still an assumption?" has a concrete answer.',
-      'A generic reference architecture fits this log badly, so the assistant is a prop, not a shortcut.',
+      'Close to the work: change a system that already has history.',
+      'The log makes "verified vs assumed" observable.',
     ],
     cons: [
-      'Exploration eats the clock. DoorDash\'s oversized starter cost people 15 to 20 minutes before they did the work. Send the packet ahead and keep it to one page.',
-      'If interviewers do not share the same picture of the system, scores drift. The diagram, the log, and the proposal have to be identical every time.',
-      'Rejecting every AI idea can look like judgment. One line in each proposal here is fine on purpose. Keep it.',
+      'DoorDash lost 15 to 20 minutes to a starter that was too big. Send a short packet ahead.',
+      'One line in each proposal here is fine on purpose. Rejecting everything is not judgment.',
     ],
   },
 ];

@@ -34,44 +34,32 @@ export default function Overview() {
           <p className="sd-kicker">Portfolio · updated 11 Dec 2026</p>
           <h1>AI-Era System Design Interviews</h1>
           <p className="sd-lede">
-            Greenfield and brownfield, as one loop. AI can draft a plausible design in under a minute. The signal moves from drawing the diagram to deciding what the design should be, and defending it when a constraint changes or when a running system disagrees with the draft.
-          </p>
-          <p>
-            These four kits are original. Two start from a fuzzy prompt and then move the ground. Two start from a system that already runs, an incident log, and an AI proposal to judge. They run 50 to 60 minutes and step from mid-senior to staff. I wrote them to interview with, and to practice against.
+            An assistant can draft a defensible design in under a minute. These four kits test the decision: two from a blank page, two from a system that already runs.
           </p>
         </header>
 
         <section className="sd-block" aria-labelledby="why-both">
-          <h2 id="why-both">Why both formats</h2>
+          <h2 id="why-both">Why both</h2>
           <div className="sd-split">
             <article>
-              <h3>They fail differently</h3>
-              <p>
-                A greenfield round asks whether someone can decide what to build when nothing exists yet, and whether that decision survives a change. A brownfield round asks whether they can read what exists, change it safely, and judge a proposal, including one an AI wrote.
-              </p>
+              <h3>Greenfield</h3>
+              <p>Can they decide, then revise when a constraint moves.</p>
             </article>
             <article>
-              <h3>One round hides half the signal</h3>
-              <p>
-                Framing and cutting show up on a blank page. Migration, rollback, and "what did you check against the log" show up on a system with history. If the loop has one design slot, spend the first minutes framing, then hand over the existing system. If it has two, make one of each.
-              </p>
+              <h3>Brownfield</h3>
+              <p>Can they read the system and refuse the wrong line in an AI proposal.</p>
             </article>
             <article>
-              <h3>Score moves, not polish</h3>
-              <p>
-                Nobody has shown that scores on AI-permitted rounds predict how someone does the job a year later. Farhan Thawar at Shopify has said that openly. The rubrics here record what the candidate did: what they verified, what they rejected, what they would page on.
-              </p>
+              <h3>What to score</h3>
+              <p>What they verified, what they rejected, and what they would page on.</p>
             </article>
           </div>
-          <p className="sd-sources">
-            <a href="https://internships.shopify.com/pages/zero-experience-infinite-leverage">Shopify, Farhan Thawar, on predictive validity</a>
-          </p>
         </section>
 
         <section className="sd-block" aria-labelledby="kits">
           <div className="sd-block__head">
             <h2 id="kits">Four exercise kits</h2>
-            <p>Showing {visible.length} of {exercises.length}. Each card is a full kit: candidate PDF, animated walkthrough, interviewer sheet, and a worked solution.</p>
+            <p>Showing {visible.length} of {exercises.length}.</p>
           </div>
 
           <div className="sd-filters">
@@ -126,9 +114,9 @@ export default function Overview() {
         </section>
 
         <section className="sd-block" aria-labelledby="landscape">
-          <h2 id="landscape">Greenfield vs. brownfield, and the company landscape</h2>
+          <h2 id="landscape">Greenfield, brownfield, and who is doing what</h2>
           <p>
-            Companies are not converging on one format. Several published changes are coding or build rounds. For system design specifically, the primary sources are Meta's careers page and Coinbase marking "System design with AI" as early testing. The rest of the map is here so the kits sit next to what is actually public. Candidate-reported items stay labeled that way.
+            System-design changes with a primary source are still thin. Coding rounds are labeled as such. Candidate-reported items stay labeled.
           </p>
 
           <div className="sd-compare">
@@ -175,10 +163,8 @@ export default function Overview() {
         </section>
 
         <section className="sd-block" aria-labelledby="levels">
-          <h2 id="levels">Seniority and grading framework</h2>
-          <p>
-            A 3 is a hire at the level you are interviewing for. Staff is not "senior, but more boxes." The same four dimensions run through every kit. What changes is how much of the system, the organization, and the bill they take as theirs.
-          </p>
+          <h2 id="levels">How the bar moves</h2>
+          <p>Same four dimensions on every kit. A 3 is a hire at the level in front of you.</p>
           <div className="sd-matrix" role="table" aria-label="Seniority expectations">
             <div className="sd-matrix__row sd-matrix__row--head" role="row">
               <span role="columnheader">Dimension</span>
@@ -195,23 +181,11 @@ export default function Overview() {
               </div>
             ))}
           </div>
-          <p>
-            On each kit, anchors 1 to 4 spell this out for that exercise. Anchor 3 is the senior bar. Anchor 4 is the staff bar. For the mid-senior payments kit, a hire is a consistent 2 with real flashes of 3, not a tour of every failure mode.
-          </p>
         </section>
 
         <section className="sd-block" aria-labelledby="use">
-          <h2 id="use">How to use the kits</h2>
-          <div className="sd-split">
-            <article>
-              <h3>If you are interviewing</h3>
-              <p>Send the candidate PDF ahead. Keep the live twists and the AI proposal for the room. Do not grade the drawing. Grade the revision, the line they refused, and the test they named.</p>
-            </article>
-            <article>
-              <h3>If you are practicing</h3>
-              <p>Do one greenfield and one brownfield. Write verified versus assumed before you ask an assistant for a diagram. When a constraint moves, say what you gave up before you add a box.</p>
-            </article>
-          </div>
+          <h2 id="use">How to use them</h2>
+          <p>Send the PDF ahead. Keep twists and the AI proposal for the room. Grade the revision, the line they refused, and the test they named.</p>
         </section>
       </main>
     </SiteFrame>
