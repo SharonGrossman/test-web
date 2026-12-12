@@ -1,11 +1,11 @@
-/* Sky Paper — bright, colorful, simple surfaces */
+/* Signal — cool paper, ink, one blue */
 
 .topnav,
 .doc--board .topnav {
-  background: rgba(255, 246, 240, 0.92);
+  background: rgba(243, 245, 247, 0.92);
   border-bottom: 1px solid var(--line);
   margin: 0;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
 }
 
 .topnav__brand,
@@ -14,9 +14,8 @@
   color: var(--ink);
 }
 
-.doc--board .topnav {
-  background: linear-gradient(to bottom, rgba(255, 246, 240, 0.96), rgba(255, 246, 240, 0));
-  border-bottom: 0;
+.doc {
+  background: var(--bg);
 }
 
 .sd-download,
@@ -27,9 +26,17 @@ a.sd-download:focus-visible,
 .sd-filters button.is-on,
 .sd-tabs button.is-selected,
 .sd-controls button.is-on,
-.sd-controls button[aria-pressed='true'] {
-  background: var(--pop);
-  color: var(--ink);
+.sd-controls button[aria-pressed='true'],
+.kit-index__map-toggle.is-on,
+.flow-player__tabs button.is-on,
+.flow-player__steps button.is-current,
+.flow-player__controls > button:hover,
+.flow-player__controls > button:focus-visible,
+a.kit-flow__pdf,
+a.kit-flow__pdf:hover,
+a.kit-flow__pdf:focus-visible {
+  background: var(--ink);
+  color: #fff;
 }
 
 .board-kit,
@@ -41,126 +48,22 @@ a.sd-download:focus-visible,
 .sd-meta div,
 .sd-decision div,
 .kit-sheet,
-.sd-card {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.sd-svg,
-.sd-diagram-scroll,
-.sd-textstage {
-  background: transparent;
-  border-color: transparent;
-}
-
-.split-player__panes,
-.board__split {
-  background: transparent;
-  border-color: var(--line);
-}
-
-.fault-stage__half--naive {
-  background: linear-gradient(180deg, rgba(255, 196, 168, 0.4), transparent 50%);
-}
-
-.fault-stage__half--staff {
-  background: linear-gradient(180deg, rgba(110, 200, 255, 0.35), transparent 50%);
-}
-
-.entry {
-  background: linear-gradient(90deg, rgba(255, 176, 32, 0.35), rgba(110, 200, 255, 0.28));
-  border-color: transparent;
-  color: var(--ink);
-}
-
-.entry__kicker,
-.entry__title,
-.entry__meta {
-  color: var(--ink);
-}
-
-.entry:hover,
-.entry:focus-visible {
-  background: linear-gradient(90deg, rgba(255, 176, 32, 0.5), rgba(110, 200, 255, 0.4));
-  border-color: transparent;
-}
-
-.board__pane--green {
-  background: linear-gradient(180deg, rgba(95, 208, 176, 0.14), transparent 8rem);
-}
-
-.board__pane--ember {
-  background: linear-gradient(180deg, rgba(255, 122, 89, 0.12), transparent 8rem);
-}
-
-.sd-badge--green {
-  background: rgba(95, 208, 176, 0.22);
-  color: #1f7a68;
-}
-
-.sd-badge--ember {
-  background: rgba(255, 122, 89, 0.18);
-  color: #b54a28;
-}
-
-.doc-orb--a {
-  background: radial-gradient(circle, rgba(110, 200, 255, 0.22), transparent 70%);
-}
-
-.doc-orb--b {
-  background: radial-gradient(circle, rgba(255, 196, 168, 0.28), transparent 70%);
-}
-
-.doc-orb--c {
-  background: radial-gradient(circle, rgba(183, 166, 255, 0.18), transparent 70%);
-}
-
-.doc {
-  background:
-    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(110, 200, 255, 0.16), transparent 55%),
-    radial-gradient(ellipse 50% 35% at 100% 10%, rgba(255, 196, 168, 0.18), transparent 50%),
-    var(--bg);
-}
-
-.board__split,
-.split-player__panes,
-.sd-diagram-scroll,
-.sd-textstage,
-.kit-sheet,
 .sd-card,
-.sd-meta div,
-.sd-decision div {
+.kit-flow__section {
   background: var(--paper);
-}
-
-.board__switch button.is-on,
-.sd-filters button.is-on,
-.sd-tabs button.is-selected,
-.sd-controls button.is-on,
-.sd-controls button[aria-pressed='true'],
-.sd-download,
-a.sd-download {
-  color: var(--ink);
-}
-
-.fault-kit__top h1,
-.fault-rail__moment,
-.fault-stage__line {
   color: var(--ink);
 }
 
 .kit-index__item {
-  box-shadow: 0 8px 24px rgba(27, 36, 48, 0.05);
+  box-shadow: none;
 }
 
-.sd-badge--green,
-.sd-companies .sd-badge--green {
-  background: rgba(95, 208, 176, 0.22);
-  color: #1f7a68;
+.sd-badge--green {
+  background: rgba(20, 55, 212, 0.08);
+  color: var(--accent);
+  border-color: rgba(20, 55, 212, 0.2);
 }
 
-.sd-badge--ember,
-.sd-companies .sd-badge--ember {
-  background: rgba(255, 122, 89, 0.18);
-  color: #b54a28;
+.flow-player__tag--staff {
+  color: var(--accent);
 }

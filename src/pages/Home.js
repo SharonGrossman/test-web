@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import portrait from '../assets/sharon.jpg';
 import { profile } from '../data';
 import { IconGitHub, IconMedium, IconLinkedIn } from '../icons';
-import TerminalLine from '../TerminalLine';
 import LocalTime from '../LocalTime';
 import { InternalLink } from '../router';
 
@@ -14,7 +13,6 @@ const ICONS = {
 
 export default function Home() {
   const [ready, setReady] = useState(false);
-  const stageRef = useRef(null);
 
   useEffect(() => {
     document.body.dataset.page = 'home';
@@ -26,91 +24,52 @@ export default function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return undefined;
-
-    const onMove = (event) => {
-      const rect = stage.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      stage.style.setProperty('--mx', `${x}%`);
-      stage.style.setProperty('--my', `${y}%`);
-    };
-
-    stage.addEventListener('pointermove', onMove);
-    return () => stage.removeEventListener('pointermove', onMove);
-  }, []);
-
   return (
-    <div
-      ref={stageRef}
-      className={`stage${ready ? ' is-ready' : ''}`}
-      style={{ '--mx': '50%', '--my': '42%' }}
-    >
-      <div className="spotlight" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
+    <div className={`home${ready ? ' is-ready' : ''}`}>
+      <header className="home__top">
+        <span className="mark" aria-hidden="true">SG</span>
+        <LocalTime />
+      </header>
 
-      <main className="card">
-        <div className="portrait reveal" style={{ '--d': '0ms' }}>
-          <img src={portrait} alt="" width="148" height="148" />
+      <main className="home__main">
+        <div className="home__copy">
+          <p className="home__role">{profile.role}</p>
+          <h1>
+            Sharon
+            <br />
+            Grossman
+          </h1>
+          <p className="home__line">
+            Platforms that last. Distributed systems. AI in production.
+          </p>
+          <ul className="home__stack" aria-label="Stack">
+            {profile.stack.map((item) => (
+              <li key={item.label}>{item.label}</li>
+            ))}
+          </ul>
+          <nav className="home__links" aria-label="Links">
+            {profile.links.map((link) => {
+              const Icon = ICONS[link.icon];
+              return (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                  {Icon ? <Icon /> : null}
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
+          </nav>
         </div>
 
-        <p className="whoami reveal" style={{ '--d': '60ms' }}>
-          ~ whoami
-        </p>
-
-        <h1 className="reveal" style={{ '--d': '100ms' }}>
-          {profile.name}
-        </h1>
-
-        <p className="role reveal" style={{ '--d': '170ms' }}>
-          {profile.role}
-        </p>
-
-        <div className="reveal" style={{ '--d': '220ms' }}>
-          <TerminalLine lines={profile.taglines} />
-        </div>
-
-        <ul className="stack reveal" style={{ '--d': '250ms' }} aria-label="Stack">
-          {profile.stack.map((item) => (
-            <li key={item.label} className={`stack__chip stack__chip--${item.tone}`}>
-              {item.label}
-            </li>
-          ))}
-        </ul>
-
-        <div className="reveal" style={{ '--d': '280ms' }}>
-          <InternalLink to="/system-design-interviews" className="entry entry--split">
-            <span className="entry__kicker">portfolio</span>
-            <span className="entry__title">AI-era system design interviews</span>
-            <span className="entry__meta">4 kits</span>
-          </InternalLink>
-        </div>
-
-        <nav className="actions reveal" style={{ '--d': '310ms' }} aria-label="Links">
-          {profile.links.map((link) => {
-            const Icon = ICONS[link.icon];
-            return (
-              <a
-                key={link.href}
-                className="action"
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={link.label}
-                title={link.label}
-              >
-                {Icon ? <Icon /> : null}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="reveal" style={{ '--d': '360ms' }}>
-          <LocalTime />
-        </div>
+        <figure className="home__photo">
+          <img src={portrait} alt="Sharon Grossman" width="640" height="800" />
+        </figure>
       </main>
+
+      <InternalLink to="/system-design-interviews" className="home__work">
+        <span className="home__work-kicker">Selected work</span>
+        <span className="home__work-title">AI-era system design interviews</span>
+        <span className="home__work-meta">4 kits</span>
+      </InternalLink>
     </div>
   );
 }

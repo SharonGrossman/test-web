@@ -17,7 +17,10 @@ export default function SiteFrame({ title, children, board = false }) {
       <div className="doc-grain" aria-hidden="true" />
       <div className="doc__wrap">
         <header className="topnav">
-          <InternalLink to="/" className="topnav__brand">Sharon Grossman</InternalLink>
+          <InternalLink to="/" className="topnav__brand">
+            <span className="mark" aria-hidden="true">SG</span>
+            Sharon Grossman
+          </InternalLink>
           <nav className="topnav__links" aria-label="Portfolio">
             <InternalLink to="/system-design-interviews">System design interviews</InternalLink>
           </nav>

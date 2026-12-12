@@ -22,10 +22,7 @@ export default function LocalTime() {
 
   return (
     <p className="local-time">
-      <span className="local-time__prompt" aria-hidden="true">
-        $
-      </span>
-      <span>date</span>
+      <span>Tel Aviv</span>
       <span className="local-time__value">{now}</span>
     </p>
   );

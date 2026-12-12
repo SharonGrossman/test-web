@@ -114,7 +114,10 @@
 }
 
 .topnav__brand {
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.03em;
 }
@@ -134,9 +137,9 @@
 .doc h1 {
   margin: 0 0 0.8rem;
   text-align: left;
-  font-size: clamp(2.05rem, 4.4vw, 3.15rem);
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
 }
 
 .doc h2 {
@@ -1293,35 +1296,39 @@ a.sd-download:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.75rem;
+  border-top: 1px solid var(--ink);
 }
 
 .kit-index__item {
   display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
+  grid-template-columns: 3.2rem minmax(0, 1fr);
   gap: 0.85rem;
   align-items: start;
-  padding: 1rem 1.05rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--paper);
+  padding: 1.15rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
-  transition: border-color 160ms ease, transform 160ms var(--ease);
+  transition: color 160ms ease;
 }
 
 .kit-index__item:hover,
 .kit-index__item:focus-visible {
-  border-color: rgba(110, 200, 255, 0.7);
-  transform: translateY(-1px);
   outline: none;
+}
+
+.kit-index__item:hover strong,
+.kit-index__item:focus-visible strong {
+  color: var(--accent);
 }
 
 .kit-index__num {
   font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--faint);
-  padding-top: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 0.25rem;
 }
 
 .kit-index__body {
@@ -1332,9 +1339,9 @@ a.sd-download:focus-visible {
 
 .kit-index__body strong {
   color: var(--ink);
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
 }
 
 .kit-index__summary {
@@ -1543,7 +1550,7 @@ a.kit-flow__pdf:focus-visible {
   padding: 0.85rem;
   border: 1px solid var(--line);
   border-radius: 0.9rem;
-  background: rgba(255, 246, 240, 0.55);
+  background: #f7f8fa;
 }
 
 .flow-player .sd-diagram-scroll {
