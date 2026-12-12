@@ -14,9 +14,6 @@ export default function SiteFrame({ title, children, board = false }) {
 
   return (
     <div className={board ? 'doc doc--board' : 'doc'}>
-      <div className="doc-orb doc-orb--a" aria-hidden="true" />
-      <div className="doc-orb doc-orb--b" aria-hidden="true" />
-      <div className="doc-orb doc-orb--c" aria-hidden="true" />
       <div className="doc-grain" aria-hidden="true" />
       <div className="doc__wrap">
         <header className="topnav">

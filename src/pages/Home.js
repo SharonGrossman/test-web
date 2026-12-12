@@ -48,10 +48,6 @@ export default function Home() {
       className={`stage${ready ? ' is-ready' : ''}`}
       style={{ '--mx': '50%', '--my': '42%' }}
     >
-      <div className="mesh" aria-hidden="true" />
-      <div className="orb orb--a" aria-hidden="true" />
-      <div className="orb orb--b" aria-hidden="true" />
-      <div className="orb orb--c" aria-hidden="true" />
       <div className="spotlight" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 

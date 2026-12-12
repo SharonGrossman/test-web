@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import './index.css';
 import './system-design.css';
 import './fault.css';
+import './night.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
