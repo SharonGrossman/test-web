@@ -3,10 +3,6 @@ import WalkthroughPlayer from '../system-design/WalkthroughPlayer';
 import { exercises } from '../system-design/exercises';
 import { InternalLink } from '../router';
 
-function Chip({ children, tone }) {
-  return <span className={`sd-badge sd-badge--${tone}`}>{children}</span>;
-}
-
 function Rubric({ rows, seniority }) {
   return (
     <div className="sd-rubric">
@@ -38,24 +34,24 @@ export default function ExercisePage({ exercise }) {
 
   return (
     <SiteFrame title={exercise.title} board>
-      <main className="kit-board">
-        <header className="kit-bar">
-          <div className="kit-bar__title">
+      <main>
+        <header className="fault-kit__top">
+          <div>
             <p className="sd-kicker">
-              <InternalLink to="/system-design-interviews">System design interviews</InternalLink>
+              <InternalLink to="/system-design-interviews">Fault</InternalLink>
               {' / '}
               {exercise.number}
+              {' / '}
+              {exercise.format}
             </p>
             <h1>{exercise.title}</h1>
           </div>
-          <div className="kit-bar__badges">
-            <Chip tone={exercise.format === 'Greenfield' ? 'green' : 'ember'}>{exercise.format}</Chip>
-            <Chip tone="yellow">{exercise.difficulty}</Chip>
-            <Chip tone="aqua">{exercise.seniority}</Chip>
-            <Chip tone="pink">{exercise.domain}</Chip>
-            <Chip tone="faint">{exercise.timebox}</Chip>
-            <a className="sd-download" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
-              Candidate PDF
+          <div className="fault-kit__meta">
+            <span>{exercise.difficulty}</span>
+            <span>{exercise.seniority}</span>
+            <span>{exercise.timebox}</span>
+            <a className="fault-kit__pdf" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
+              PDF
             </a>
           </div>
         </header>

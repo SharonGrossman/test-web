@@ -48,24 +48,13 @@ function buildFrames(exercise) {
   return frames;
 }
 
-function Pane({ tone, label, step, exercise, idPrefix }) {
+function StageDiagram({ step, exercise, idPrefix }) {
   const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
+  if (!diagram) return <p className="fault-stage__line">{step.caption}</p>;
   return (
-    <section className={`split-pane split-pane--${tone}`} aria-label={label}>
-      <header className="split-pane__label">
-        <span>{label}</span>
-      </header>
-      <div className="split-pane__stage">
-        {diagram ? (
-          <div className="sd-diagram-scroll">
-            <ArchitectureDiagram diagram={diagram} step={step} idPrefix={idPrefix} />
-          </div>
-        ) : (
-          <p className="split-pane__text">{step.caption}</p>
-        )}
-      </div>
-      <p className="split-pane__caption">{step.caption}</p>
-    </section>
+    <div className="sd-diagram-scroll">
+      <ArchitectureDiagram diagram={diagram} step={step} idPrefix={idPrefix} />
+    </div>
   );
 }
 
@@ -76,9 +65,8 @@ export default function WalkthroughPlayer({ exercise }) {
   const [voice, setVoice] = useState(false);
   const [voiceNote, setVoiceNote] = useState('');
   const frame = frames[index] || frames[0];
-
   const spoken = frame.diverged
-    ? `${frame.moment}. Naive: ${frame.left.caption} Staff: ${frame.right.caption}`
+    ? `${frame.moment}. Naive. ${frame.left.caption} Staff. ${frame.right.caption}`
     : `${frame.moment}. ${frame.note}`;
 
   useEffect(() => {
@@ -86,7 +74,6 @@ export default function WalkthroughPlayer({ exercise }) {
       window.speechSynthesis?.cancel();
       return undefined;
     }
-
     const last = frames.length - 1;
     let cancelled = false;
     let timer = 0;
@@ -108,7 +95,6 @@ export default function WalkthroughPlayer({ exercise }) {
         synth.cancel();
         const utterance = new SpeechSynthesisUtterance(spoken);
         utterance.rate = 0.96;
-        utterance.pitch = 1;
         const chosen = pickVoice(synth);
         if (chosen) utterance.voice = chosen;
         utterance.onend = () => {
@@ -126,7 +112,6 @@ export default function WalkthroughPlayer({ exercise }) {
         synth.resume();
         synth.speak(utterance);
       };
-
       let onVoices;
       if (synth.getVoices().length === 0) {
         onVoices = () => speak();
@@ -135,7 +120,6 @@ export default function WalkthroughPlayer({ exercise }) {
       } else {
         speak();
       }
-
       return () => {
         cancelled = true;
         window.clearTimeout(timer);
@@ -144,7 +128,7 @@ export default function WalkthroughPlayer({ exercise }) {
       };
     }
 
-    const wait = Math.min(11000, Math.max(5200, spoken.length * 32));
+    const wait = Math.min(9000, Math.max(4800, spoken.length * 28));
     timer = window.setTimeout(finishOrAdvance, wait);
     return () => {
       cancelled = true;
@@ -164,67 +148,68 @@ export default function WalkthroughPlayer({ exercise }) {
   };
 
   return (
-    <div className="split-player" aria-label="Naive and staff flows">
-      <div className="split-player__panes">
-        <Pane
-          tone="naive"
-          idPrefix="naive"
-          label={frame.diverged ? 'Naive AI default' : 'Same picture'}
-          step={frame.left}
-          exercise={exercise}
-        />
-        <Pane
-          tone="staff"
-          idPrefix="staff"
-          label={frame.diverged ? 'Staff flow' : 'Same picture'}
-          step={frame.right}
-          exercise={exercise}
-        />
+    <div className={`fault-stage${frame.diverged ? ' is-split' : ''}`}>
+      <div className="fault-seam" aria-hidden="true" />
+      <div className="fault-stage__solo">
+        <StageDiagram step={frame.left} exercise={exercise} idPrefix="solo" />
+        <p className="fault-stage__line">{frame.note}</p>
       </div>
-
-      <div className="split-rail">
-        <p className="split-rail__moment">
-          <span>{frame.diverged ? 'They diverge' : 'Still one picture'}</span>
+      <div className="fault-stage__half fault-stage__half--naive">
+        <p className="fault-stage__tag">Naive default</p>
+        <StageDiagram step={frame.left} exercise={exercise} idPrefix="naive" />
+        <p className="fault-stage__line">{frame.left.caption}</p>
+      </div>
+      <div className="fault-stage__half fault-stage__half--staff">
+        <p className="fault-stage__tag">Staff flow</p>
+        <StageDiagram step={frame.right} exercise={exercise} idPrefix="staff" />
+        <p className="fault-stage__line">{frame.right.caption}</p>
+      </div>
+      <div className="fault-rail">
+        <div className="fault-rail__row">
+          <div className="fault-rail__actions">
+            <button type="button" onClick={() => setPlaying((current) => !current)}>
+              {playing ? 'Pause' : 'Play'}
+            </button>
+            <button type="button" onClick={() => setIndex(0)}>
+              Replay
+            </button>
+          </div>
+          <div className="fault-rail__track" aria-label="Playhead">
+            {frames.map((item, frameIndex) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`fault-rail__tick${frameIndex === index ? ' is-current' : ''}${frameIndex < index ? ' is-done' : ''}`}
+                style={{ left: `${frames.length === 1 ? 50 : (frameIndex / (frames.length - 1)) * 100}%` }}
+                onClick={() => setIndex(frameIndex)}
+                aria-current={frameIndex === index ? 'step' : undefined}
+                aria-label={item.moment}
+              >
+                <i />
+              </button>
+            ))}
+          </div>
+          <div className="fault-rail__actions">
+            <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
+              Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
+              disabled={index === frames.length - 1}
+            >
+              Next
+            </button>
+            <button type="button" onClick={toggleVoice} aria-pressed={voice}>
+              {voice ? 'Voice on' : 'Voice'}
+            </button>
+          </div>
+        </div>
+        <p className="fault-rail__moment">
+          <span>{frame.diverged ? 'They diverge' : 'One picture'}</span>
           {frame.moment}
         </p>
-        <div className="split-rail__track" role="tablist" aria-label="Shared playhead">
-          {frames.map((item, frameIndex) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={frameIndex === index}
-              className={frameIndex === index ? 'is-current' : frameIndex < index ? 'is-done' : ''}
-              onClick={() => setIndex(frameIndex)}
-            >
-              <span className="sr-only">{item.moment}</span>
-            </button>
-          ))}
-        </div>
-        <div className="sd-controls">
-          <button type="button" onClick={() => setPlaying((current) => !current)} aria-pressed={playing}>
-            {playing ? 'Pause' : 'Play'}
-          </button>
-          <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
-            Prev
-          </button>
-          <button
-            type="button"
-            onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
-            disabled={index === frames.length - 1}
-          >
-            Next
-          </button>
-          <button type="button" onClick={() => { setIndex(0); setPlaying(true); }}>
-            Replay
-          </button>
-          <button type="button" className={voice ? 'is-on' : ''} aria-pressed={voice} onClick={toggleVoice}>
-            {voice ? 'Voiceover on' : 'Voiceover off'}
-          </button>
-        </div>
-        <p className="sd-voice-note">
-          {voiceNote || 'One playhead moves both sides. Voiceover stays off.'}
-        </p>
+        {voiceNote ? <p className="sd-voice-note">{voiceNote}</p> : null}
       </div>
     </div>
   );
