@@ -2,6 +2,7 @@ import Home from './pages/Home';
 import Overview from './pages/Overview';
 import ExercisePage from './pages/ExercisePage';
 import NotFound from './pages/NotFound';
+import NightInstrument from './theme/NightInstrument';
 import { usePathname } from './router';
 import { exercisesBySlug } from './system-design/exercises';
 
@@ -15,5 +16,10 @@ export default function App() {
     if (exercise) page = <ExercisePage exercise={exercise} />;
   }
 
-  return page;
+  return (
+    <>
+      <NightInstrument />
+      {page}
+    </>
+  );
 }

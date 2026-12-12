@@ -11,10 +11,10 @@ export default function Overview() {
     <SiteFrame title="AI-Era System Design Interviews">
       <main className="kit-index">
         <header className="kit-index__hero">
-          <p className="sd-kicker">Work</p>
+          <p className="sd-kicker">Kits</p>
           <h1>AI-era system design interviews</h1>
           <p className="kit-index__lead">
-            Four kits I would actually run. A diagram, a candidate PDF, and the sheet for the interviewer.
+            Four kits. Each one opens as interview instructions, a problem-and-solution walkthrough, and an interviewer cheat sheet.
           </p>
           <button
             type="button"
@@ -95,6 +95,7 @@ export default function Overview() {
                 <span className="kit-index__body">
                   <strong>{exercise.title}</strong>
                   <span className="kit-index__summary">{exercise.summary}</span>
+                  <span className="kit-index__parts">Instructions · Walkthrough · Cheat sheet</span>
                   <span className="kit-index__meta">
                     <span className="sd-badge sd-badge--green">{exercise.format}</span>
                     <span>{exercise.difficulty}</span>

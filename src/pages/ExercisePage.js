@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import SiteFrame from '../system-design/SiteFrame';
 import WalkthroughPlayer from '../system-design/WalkthroughPlayer';
 import { exercises } from '../system-design/exercises';
@@ -24,7 +25,14 @@ function Rubric({ rows, seniority }) {
   );
 }
 
+const MODES = [
+  { id: 'instructions', label: 'Instructions', full: 'Interview instructions' },
+  { id: 'walk', label: 'Walkthrough', full: 'Problem and solution' },
+  { id: 'sheet', label: 'Cheat sheet', full: 'Interviewer cheat sheet' },
+];
+
 export default function ExercisePage({ exercise }) {
+  const [mode, setMode] = useState('walk');
   const previous = exercise.index > 0 ? exercises[exercise.index - 1] : null;
   const next = exercise.index < exercises.length - 1 ? exercises[exercise.index + 1] : null;
   const liveLabel = exercise.format === 'Greenfield' ? 'Mid-round constraint twists' : 'Probe questions';
@@ -56,12 +64,23 @@ export default function ExercisePage({ exercise }) {
           </div>
         </header>
 
-        <nav className="kit-flow__toc" aria-label="On this page">
-          <a href="#instructions">1. Interview instructions</a>
-          <a href="#walkthrough">2. Problem and solution</a>
-          <a href="#cheat-sheet">3. Interviewer cheat sheet</a>
-        </nav>
+        <div className="kit-modes" role="tablist" aria-label="Kit sections">
+          {MODES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === item.id}
+              aria-label={item.full}
+              className={mode === item.id ? 'is-on' : ''}
+              onClick={() => setMode(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
+        {mode === 'instructions' ? (
         <section className="kit-flow__section" id="instructions" aria-labelledby="instructions-title">
           <h2 id="instructions-title">1. Interview instructions</h2>
           <p className="kit-flow__lead">
@@ -104,15 +123,19 @@ export default function ExercisePage({ exercise }) {
             {exercise.keySignals.map((item) => <li key={item}>{item}</li>)}
           </ul>
         </section>
+        ) : null}
 
-        <section className="kit-flow__section" id="walkthrough" aria-labelledby="walkthrough-title">
+        {mode === 'walk' ? (
+        <section className="kit-flow__section kit-flow__section--stage" id="walkthrough" aria-labelledby="walkthrough-title">
           <h2 id="walkthrough-title">2. Problem and solution</h2>
           <p className="kit-flow__lead">
             Walk the problem first. Then compare the naive AI path with the staff path, one step at a time.
           </p>
           <WalkthroughPlayer exercise={exercise} />
         </section>
+        ) : null}
 
+        {mode === 'sheet' ? (
         <section className="kit-flow__section" id="cheat-sheet" aria-labelledby="cheat-title">
           <h2 id="cheat-title">3. Interviewer cheat sheet</h2>
           <p className="sd-note">Not in the candidate PDF.</p>
@@ -214,8 +237,9 @@ export default function ExercisePage({ exercise }) {
             {exercise.solutionNotes.rollout.map((item) => <li key={item}>{item}</li>)}
           </ol>
         </section>
+        ) : null}
 
-        <section className="kit-flow__section" aria-labelledby="credits">
+        <section className="kit-flow__section kit-flow__section--quiet" aria-labelledby="credits">
           <h2 id="credits">Sources</h2>
           <ul className="sd-source-list">
             {exercise.sources.map((source) => (
