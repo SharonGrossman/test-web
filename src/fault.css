@@ -40,14 +40,12 @@
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(184, 197, 114, 0.15) 12%,
-    #b8c572 42%,
-    #d98a6a 68%,
+    rgba(110, 200, 255, 0.2) 12%,
+    #6ec8ff 42%,
+    #ffc4a8 68%,
     transparent
   );
-  box-shadow:
-    0 0 18px rgba(184, 197, 114, 0.45),
-    0 0 42px rgba(217, 138, 106, 0.22);
+  box-shadow: none;
 }
 
 .fault-seam::before {
@@ -433,12 +431,12 @@
 .fault-rail__tick.is-current i {
   height: 1.15rem;
   width: 2px;
-  background: #e8dcc4;
-  box-shadow: 0 0 12px rgba(232, 220, 196, 0.7);
+  background: var(--pop);
+  box-shadow: none;
 }
 
 .fault-rail__tick.is-done i {
-  background: #b8c572;
+  background: var(--mint);
 }
 
 .fault-rail__moment {

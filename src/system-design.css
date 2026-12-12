@@ -7,8 +7,8 @@
   padding: 0.72rem 0.85rem;
   text-align: left;
   border-radius: 0.85rem;
-  border: 1px solid rgba(184, 197, 114, 0.32);
-  background: rgba(184, 197, 114, 0.06);
+  border: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0.28), rgba(110, 200, 255, 0.22));
   transition:
     transform 180ms var(--ease),
     border-color 180ms ease,
@@ -18,8 +18,8 @@
 .entry:hover,
 .entry:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(184, 197, 114, 0.55);
-  background: rgba(184, 197, 114, 0.1);
+  border-color: transparent;
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0.42), rgba(110, 200, 255, 0.34));
   outline: none;
 }
 
@@ -218,8 +218,8 @@
 .sd-stage {
   border: 1px solid var(--line);
   border-radius: 1rem;
-  background: rgba(13, 14, 15, 0.82);
-  box-shadow: inset 0 1px 0 rgba(232, 220, 196, 0.04);
+  background: var(--paper);
+  box-shadow: none;
 }
 
 .sd-split article {
@@ -271,8 +271,8 @@
 .sd-tabs button.is-selected,
 .sd-controls button.is-on,
 .sd-controls button[aria-pressed='true'] {
-  color: #1a1c14;
-  background: var(--accent);
+  color: var(--ink);
+  background: var(--pop);
   border-color: transparent;
 }
 
@@ -347,13 +347,15 @@
 }
 
 .sd-badge--green {
-  color: #b8c572;
-  border-color: rgba(184, 197, 114, 0.45);
+  color: #1f7a68;
+  background: rgba(95, 208, 176, 0.18);
+  border-color: rgba(95, 208, 176, 0.5);
 }
 
 .sd-badge--ember {
-  color: #e0a08a;
-  border-color: rgba(217, 138, 106, 0.5);
+  color: #b54a28;
+  background: rgba(255, 122, 89, 0.16);
+  border-color: rgba(255, 122, 89, 0.45);
 }
 
 .sd-badge--yellow {
@@ -456,7 +458,7 @@
   padding: 0.8rem 0.85rem;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: rgba(13, 14, 15, 0.72);
+  background: var(--paper);
 }
 
 .sd-matrix__row--head {
@@ -493,7 +495,7 @@
   padding: 0.75rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
-  background: rgba(13, 14, 15, 0.72);
+  background: var(--paper);
 }
 
 .sd-meta__wide {
@@ -540,8 +542,8 @@ a.sd-download:focus-visible {
   align-items: center;
   padding: 0.75rem 1rem;
   border-radius: 0.8rem;
-  background: var(--accent);
-  color: #1a1c14;
+  background: var(--pop);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }
@@ -606,20 +608,22 @@ a.sd-download:focus-visible {
 }
 
 .sd-phase--naive {
-  color: #e0a08a;
-  border-color: rgba(217, 138, 106, 0.5);
+  color: #b54a28;
+  background: rgba(255, 196, 168, 0.35);
+  border-color: rgba(255, 122, 89, 0.4);
 }
 
 .sd-phase--staff {
-  color: #b8c572;
-  border-color: rgba(184, 197, 114, 0.45);
+  color: #1a6fa8;
+  background: rgba(110, 200, 255, 0.22);
+  border-color: rgba(110, 200, 255, 0.5);
 }
 
 .sd-diagram-scroll {
   overflow-x: auto;
   border-radius: 0.8rem;
-  border: 1px solid #22241e;
-  background: #101210;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .sd-svg {
@@ -813,7 +817,7 @@ a.sd-download:focus-visible {
   padding: 0.85rem 0.95rem;
   border-radius: 0.8rem;
   border: 1px solid var(--line);
-  background: rgba(13, 14, 15, 0.72);
+  background: var(--paper);
 }
 
 .sd-decision dt {
@@ -846,7 +850,7 @@ a.sd-download:focus-visible {
   border-radius: 0.9rem;
   border: 1px solid var(--line);
   color: var(--ink);
-  background: rgba(13, 14, 15, 0.72);
+  background: var(--paper);
 }
 
 .sd-pager a span {
@@ -946,8 +950,7 @@ a.sd-download:focus-visible {
 }
 
 .entry--split {
-  background:
-    linear-gradient(90deg, rgba(184, 197, 114, 0.14), rgba(184, 197, 114, 0.14) 50%, rgba(217, 138, 106, 0.12) 50%, rgba(217, 138, 106, 0.12));
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0.32), rgba(110, 200, 255, 0.26));
 }
 
 .doc--board .doc__wrap {
@@ -983,8 +986,8 @@ a.sd-download:focus-visible {
 }
 
 .board__switch button.is-on {
-  background: var(--accent);
-  color: #1a1c14;
+  background: var(--pop);
+  color: var(--ink);
   border-color: transparent;
 }
 
@@ -996,7 +999,7 @@ a.sd-download:focus-visible {
   border: 1px solid var(--line);
   border-radius: 1rem;
   overflow: hidden;
-  background: rgba(13, 14, 15, 0.72);
+  background: var(--paper);
 }
 
 .board__pane {
@@ -1196,11 +1199,11 @@ a.sd-download:focus-visible {
 }
 
 .split-rail__track button.is-done {
-  background: rgba(184, 197, 114, 0.4);
+  background: rgba(95, 208, 176, 0.45);
 }
 
 .split-rail__track button.is-current {
-  background: var(--accent);
+  background: var(--pop);
 }
 
 .kit-sheet {
@@ -1208,7 +1211,7 @@ a.sd-download:focus-visible {
   border: 1px solid var(--line);
   border-radius: 0.9rem;
   padding: 0.4rem 1rem 0.2rem;
-  background: rgba(13, 14, 15, 0.55);
+  background: var(--paper);
 }
 
 .kit-sheet summary {

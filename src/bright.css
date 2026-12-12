@@ -1,6 +1,8 @@
+/* Sky Paper — bright, colorful, simple surfaces */
+
 .topnav,
 .doc--board .topnav {
-  background: rgba(244, 239, 228, 0.88);
+  background: rgba(255, 246, 240, 0.9);
   border-bottom: 1px solid var(--line);
 }
 
@@ -11,7 +13,7 @@
 }
 
 .doc--board .topnav {
-  background: linear-gradient(to bottom, rgba(244, 239, 228, 0.92), rgba(244, 239, 228, 0));
+  background: linear-gradient(to bottom, rgba(255, 246, 240, 0.94), rgba(255, 246, 240, 0));
   border-bottom: 0;
 }
 
@@ -25,17 +27,17 @@ a.sd-download:focus-visible,
 .sd-controls button.is-on,
 .sd-controls button[aria-pressed='true'] {
   background: var(--pop);
-  color: #172018;
+  color: var(--ink);
 }
 
 .fault-index__half--blank {
-  background: var(--pop);
-  color: #172018;
+  background: var(--peach);
+  color: var(--ink);
 }
 
 .fault-index__half--lived {
-  background: #ff8a5c;
-  color: #172018;
+  background: var(--sky);
+  color: var(--ink);
 }
 
 .fault-index__half--blank h1,
@@ -48,16 +50,16 @@ a.sd-download:focus-visible,
 .fault-kit__top h1,
 .fault-rail__moment,
 .fault-stage__line {
-  color: #172018;
+  color: var(--ink);
 }
 
 .fault-index__half--blank .fault-link:hover strong,
 .fault-index__half--lived .fault-link:hover strong {
-  color: #172018;
+  color: var(--ink);
 }
 
 .fault-link {
-  color: rgba(23, 32, 24, 0.78);
+  color: var(--muted);
 }
 
 .board-kit,
@@ -82,7 +84,7 @@ a.sd-download:focus-visible,
 }
 
 .fault-seam {
-  background: #172018;
+  background: var(--ink);
   box-shadow: none;
   width: 2px;
 }
@@ -94,21 +96,107 @@ a.sd-download:focus-visible,
 }
 
 .fault-stage__half--naive {
-  background: linear-gradient(180deg, rgba(255, 138, 92, 0.28), transparent 46%);
+  background: linear-gradient(180deg, rgba(255, 196, 168, 0.55), transparent 50%);
 }
 
 .fault-stage__half--staff {
-  background: linear-gradient(180deg, rgba(228, 255, 87, 0.55), transparent 46%);
+  background: linear-gradient(180deg, rgba(110, 200, 255, 0.45), transparent 50%);
 }
 
 .entry {
-  background: var(--pop);
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0.35), rgba(110, 200, 255, 0.28));
   border-color: transparent;
-  color: #172018;
+  color: var(--ink);
 }
 
 .entry__kicker,
 .entry__title,
 .entry__meta {
-  color: #172018;
+  color: var(--ink);
+}
+
+.entry:hover,
+.entry:focus-visible {
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0.5), rgba(110, 200, 255, 0.4));
+  border-color: transparent;
+}
+
+.board__pane--green {
+  background: linear-gradient(180deg, rgba(95, 208, 176, 0.14), transparent 8rem);
+}
+
+.board__pane--ember {
+  background: linear-gradient(180deg, rgba(255, 122, 89, 0.12), transparent 8rem);
+}
+
+.sd-badge--green {
+  background: rgba(95, 208, 176, 0.22);
+  color: #1f7a68;
+}
+
+.sd-badge--ember {
+  background: rgba(255, 122, 89, 0.18);
+  color: #b54a28;
+}
+
+.doc-orb--a {
+  background: radial-gradient(circle, rgba(110, 200, 255, 0.22), transparent 70%);
+}
+
+.doc-orb--b {
+  background: radial-gradient(circle, rgba(255, 196, 168, 0.28), transparent 70%);
+}
+
+.doc-orb--c {
+  background: radial-gradient(circle, rgba(183, 166, 255, 0.18), transparent 70%);
+}
+
+.doc {
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(110, 200, 255, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 10%, rgba(255, 196, 168, 0.22), transparent 50%),
+    var(--bg);
+}
+
+.board__split,
+.split-player__panes,
+.sd-diagram-scroll,
+.sd-textstage,
+.kit-sheet,
+.sd-card,
+.sd-meta div,
+.sd-decision div {
+  background: var(--paper);
+}
+
+.board__switch button.is-on,
+.sd-filters button.is-on,
+.sd-tabs button.is-selected,
+.sd-controls button.is-on,
+.sd-controls button[aria-pressed='true'],
+.sd-download,
+a.sd-download {
+  color: var(--ink);
+}
+
+.fault-whisper {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+}
+
+.fault-map-toggle {
+  background: var(--pop);
+  border-color: transparent;
+}
+
+.sd-badge--green,
+.sd-companies .sd-badge--green {
+  background: rgba(95, 208, 176, 0.22);
+  color: #1f7a68;
+}
+
+.sd-badge--ember,
+.sd-companies .sd-badge--ember {
+  background: rgba(255, 122, 89, 0.18);
+  color: #b54a28;
 }

@@ -39,13 +39,13 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
     >
       <defs>
         <marker id={`${markerPrefix}-good`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#1f7a34" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#1f7a68" />
         </marker>
         <marker id={`${markerPrefix}-bad`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#ff6a45" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#ff7a59" />
         </marker>
         <marker id={`${markerPrefix}-idle`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#6d6a60" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#8a93a3" />
         </marker>
       </defs>
 
@@ -57,7 +57,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
             <path
               d={edge.path}
               fill="none"
-              stroke={tone === 'bad' ? '#ff6a45' : tone === 'good' ? '#1f7a34' : '#8a917f'}
+              stroke={tone === 'bad' ? '#ff7a59' : tone === 'good' ? '#1f7a68' : '#8a93a3'}
               strokeWidth={tone === 'idle' ? 1.4 : 2}
               markerEnd={`url(#${markerPrefix}-${tone})`}
             />
@@ -69,14 +69,14 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
                   width={labelWidth}
                   height={18}
                   rx="5"
-                  fill="#fffdf8"
-                  stroke="rgba(23, 32, 24, 0.16)"
+                  fill="#ffffff"
+                  stroke="rgba(27, 36, 48, 0.14)"
                 />
                 <text
                   x={edge.lx}
                   y={edge.ly + 3}
                   textAnchor="middle"
-                  fill="#172018"
+                  fill="#1b2430"
                   fontFamily="JetBrains Mono, ui-monospace, monospace"
                   fontSize="13"
                 >
@@ -86,7 +86,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
             ) : null}
             {!reduced && moving.has(edge.id)
               ? [0, 1.15].map((begin) => (
-                <circle key={begin} r="4.2" fill={tone === 'bad' ? '#ff6a45' : '#1f7a34'}>
+                <circle key={begin} r="4.2" fill={tone === 'bad' ? '#ff7a59' : '#1f7a68'}>
                   <animateMotion
                     dur="2.8s"
                     begin={`${begin}s`}
@@ -102,8 +102,8 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
 
       {diagram.nodes.map((item) => {
         const state = failing.has(item.id) ? 'fail' : active.has(item.id) ? 'active' : 'idle';
-        const stroke = state === 'fail' ? '#ff6a45' : state === 'active' ? '#1f7a34' : 'rgba(23, 32, 24, 0.2)';
-        const fill = state === 'fail' ? '#ffe8e1' : state === 'active' ? '#f3ffc4' : '#fffdf8';
+        const stroke = state === 'fail' ? '#ff7a59' : state === 'active' ? '#1a6fa8' : 'rgba(27, 36, 48, 0.16)';
+        const fill = state === 'fail' ? '#ffe8e1' : state === 'active' ? '#e8f6ff' : '#ffffff';
         return (
           <g key={item.id}>
             <rect
@@ -119,7 +119,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
             <text
               x={item.x + 14}
               y={item.y + 30}
-              fill="#172018"
+              fill="#1b2430"
               fontFamily="Sora, Helvetica, sans-serif"
               fontSize="17"
               fontWeight="600"
@@ -129,7 +129,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
             <text
               x={item.x + 14}
               y={item.y + 52}
-              fill="rgba(23, 32, 24, 0.62)"
+              fill="rgba(27, 36, 48, 0.62)"
               fontFamily="JetBrains Mono, ui-monospace, monospace"
               fontSize="14"
             >
@@ -139,7 +139,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
               <text
                 x={item.x + 14}
                 y={item.y + item.h - 14}
-                fill={state === 'fail' ? '#c2411d' : '#1f7a34'}
+                fill={state === 'fail' ? '#b54a28' : '#1f7a68'}
                 fontFamily="JetBrains Mono, ui-monospace, monospace"
                 fontSize="13"
               >

@@ -40,8 +40,8 @@ function Ticks({ count, inner, outer }) {
         y1={y1}
         x2={x2}
         y2={y2}
-        stroke={major ? '#172018' : '#1f7a34'}
-        strokeOpacity={major ? 0.55 : 0.28}
+        stroke={major ? '#1b2430' : '#6ec8ff'}
+        strokeOpacity={major ? 0.4 : 0.35}
         strokeWidth={major ? 1.6 : 0.7}
       />
     );
@@ -60,8 +60,8 @@ function Degrees() {
         y={y}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#172018"
-        fillOpacity="0.45"
+        fill="#1b2430"
+        fillOpacity="0.35"
         fontFamily="JetBrains Mono, ui-monospace, monospace"
         fontSize="13"
       >
@@ -106,9 +106,9 @@ export default function NightInstrument() {
     <div className="night" aria-hidden="true">
       <svg className="night__svg" viewBox="0 0 1200 1200">
         <g className="night__spin night__spin--slow">
-          <circle cx={CX} cy={CY} r="560" fill="none" stroke="#b8c572" strokeOpacity="0.16" />
+          <circle cx={CX} cy={CY} r="560" fill="none" stroke="#6ec8ff" strokeOpacity="0.28" />
           <Ticks count={72} inner={524} outer={556} />
-          <circle cx={CX} cy={CY} r="500" fill="none" stroke="#172018" strokeOpacity="0.2" />
+          <circle cx={CX} cy={CY} r="500" fill="none" stroke="#1b2430" strokeOpacity="0.12" />
           <Degrees />
         </g>
 
@@ -118,8 +118,8 @@ export default function NightInstrument() {
             cy={CY}
             r="390"
             fill="none"
-            stroke="#d98a6a"
-            strokeOpacity="0.45"
+            stroke="#ffc4a8"
+            strokeOpacity="0.55"
             strokeDasharray="2 14"
           />
           <circle
@@ -128,7 +128,7 @@ export default function NightInstrument() {
             cy={CY}
             r="390"
             fill="none"
-            stroke="#e7b09a"
+            stroke="#ffb020"
             strokeWidth="2"
             strokeDasharray="28 2380"
             strokeLinecap="round"
@@ -136,9 +136,9 @@ export default function NightInstrument() {
         </g>
 
         <g className="night__ecc">
-          <circle cx="655" cy="545" r="168" fill="none" stroke="#b8c572" strokeOpacity="0.4" />
-          <circle cx="655" cy="377" r="6" fill="#b8c572" />
-          <circle cx="655" cy="545" r="3" fill="#172018" fillOpacity="0.7" />
+          <circle cx="655" cy="545" r="168" fill="none" stroke="#b7a6ff" strokeOpacity="0.45" />
+          <circle cx="655" cy="377" r="6" fill="#5fd0b0" />
+          <circle cx="655" cy="545" r="3" fill="#1b2430" fillOpacity="0.55" />
         </g>
 
         <g className="night__spin night__spin--drift">
@@ -146,26 +146,26 @@ export default function NightInstrument() {
             className="night__draw"
             d={starPath}
             fill="none"
-            stroke="#b8c572"
-            strokeOpacity="0.7"
+            stroke="#6ec8ff"
+            strokeOpacity="0.65"
             strokeWidth="1.1"
           />
           {STARS.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="#172018" fillOpacity="0.75" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="#ff7a59" fillOpacity="0.7" />
           ))}
         </g>
 
         <g transform={`rotate(${hands.minute} ${CX} ${CY})`}>
-          <line x1={CX} y1={CY + 36} x2={CX} y2="168" stroke="#172018" strokeWidth="1.3" strokeLinecap="round" />
+          <line x1={CX} y1={CY + 36} x2={CX} y2="168" stroke="#1b2430" strokeWidth="1.3" strokeLinecap="round" />
         </g>
         <g transform={`rotate(${hands.hour} ${CX} ${CY})`}>
-          <line x1={CX} y1={CY + 18} x2={CX} y2="250" stroke="#b8c572" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1={CX} y1={CY + 18} x2={CX} y2="250" stroke="#ffb020" strokeWidth="2.2" strokeLinecap="round" />
         </g>
         <g transform={`rotate(${hands.second} ${CX} ${CY})`}>
-          <line x1={CX} y1={CY} x2={CX} y2="150" stroke="#d98a6a" strokeWidth="0.8" strokeOpacity="0.8" />
+          <line x1={CX} y1={CY} x2={CX} y2="150" stroke="#6ec8ff" strokeWidth="0.8" strokeOpacity="0.85" />
         </g>
 
-        <circle cx={CX} cy={CY} r="5" fill="#172018" />
+        <circle cx={CX} cy={CY} r="5" fill="#1b2430" />
       </svg>
     </div>
   );
