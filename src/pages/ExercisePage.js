@@ -37,60 +37,33 @@ export default function ExercisePage({ exercise }) {
     : exercise.probes;
 
   return (
-    <SiteFrame title={exercise.title}>
-      <main className="sd">
-        <header className="sd-hero sd-hero--exercise">
-          <p className="sd-kicker">
-            <InternalLink to="/system-design-interviews">System design interviews</InternalLink>
-            {' / '}
-            {exercise.number}
-          </p>
-          <h1>{exercise.title}</h1>
-          <p className="sd-lede">{exercise.summary}</p>
-          <dl className="sd-meta">
-            <div>
-              <dt>Use case</dt>
-              <dd>{exercise.useCase}</dd>
-            </div>
-            <div>
-              <dt>Format</dt>
-              <dd><Chip tone={exercise.format === 'Greenfield' ? 'green' : 'ember'}>{exercise.format}</Chip></dd>
-            </div>
-            <div>
-              <dt>Difficulty</dt>
-              <dd><Chip tone="yellow">{exercise.difficulty}</Chip></dd>
-            </div>
-            <div>
-              <dt>Seniority</dt>
-              <dd><Chip tone="aqua">{exercise.seniority}</Chip></dd>
-            </div>
-            <div>
-              <dt>Timebox</dt>
-              <dd><Chip tone="faint">{exercise.timebox}</Chip></dd>
-            </div>
-            <div>
-              <dt>Domain</dt>
-              <dd><Chip tone="pink">{exercise.domain}</Chip></dd>
-            </div>
-            <div className="sd-meta__wide">
-              <dt>Key signals</dt>
-              <dd>
-                <ul>
-                  {exercise.keySignals.map((signal) => <li key={signal}>{signal}</li>)}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-          <div className="sd-download-row">
+    <SiteFrame title={exercise.title} board>
+      <main className="kit-board">
+        <header className="kit-bar">
+          <div className="kit-bar__title">
+            <p className="sd-kicker">
+              <InternalLink to="/system-design-interviews">System design interviews</InternalLink>
+              {' / '}
+              {exercise.number}
+            </p>
+            <h1>{exercise.title}</h1>
+          </div>
+          <div className="kit-bar__badges">
+            <Chip tone={exercise.format === 'Greenfield' ? 'green' : 'ember'}>{exercise.format}</Chip>
+            <Chip tone="yellow">{exercise.difficulty}</Chip>
+            <Chip tone="aqua">{exercise.seniority}</Chip>
+            <Chip tone="pink">{exercise.domain}</Chip>
+            <Chip tone="faint">{exercise.timebox}</Chip>
             <a className="sd-download" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
-              Download candidate PDF
+              Candidate PDF
             </a>
-            <p>Opening packet only. Twists and the solution stay on this page.</p>
           </div>
         </header>
 
         <WalkthroughPlayer exercise={exercise} />
 
+        <details className="kit-sheet">
+          <summary>Interviewer sheet and worked solution</summary>
         <section className="sd-block" aria-labelledby="cheat">
           <h2 id="cheat">Interviewer cheat sheet</h2>
           <p className="sd-note">Not in the PDF.</p>
@@ -227,6 +200,7 @@ export default function ExercisePage({ exercise }) {
             </InternalLink>
           )}
         </nav>
+        </details>
       </main>
     </SiteFrame>
   );

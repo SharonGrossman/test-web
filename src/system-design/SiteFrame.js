@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { InternalLink } from '../router';
 
-export default function SiteFrame({ title, children }) {
+export default function SiteFrame({ title, children, board = false }) {
   useEffect(() => {
     document.body.dataset.page = 'doc';
     const previous = document.title;
@@ -13,7 +13,7 @@ export default function SiteFrame({ title, children }) {
   }, [title]);
 
   return (
-    <div className="doc">
+    <div className={board ? 'doc doc--board' : 'doc'}>
       <div className="doc-orb doc-orb--a" aria-hidden="true" />
       <div className="doc-orb doc-orb--b" aria-hidden="true" />
       <div className="doc-orb doc-orb--c" aria-hidden="true" />
@@ -26,14 +26,16 @@ export default function SiteFrame({ title, children }) {
           </nav>
         </header>
         {children}
-        <footer className="doc-foot">
-          <p>
-            Sharon Grossman, Senior Software Engineer and Team Lead, Tel Aviv. Architecture, platform engineering, and AI-era engineering. Views his own.
-          </p>
-          <p>
-            Every scenario on these pages is invented practice material. None of it is a real system, a real incident, or an employer interview.
-          </p>
-        </footer>
+        {board ? null : (
+          <footer className="doc-foot">
+            <p>
+              Sharon Grossman, Senior Software Engineer and Team Lead, Tel Aviv. Architecture, platform engineering, and AI-era engineering. Views his own.
+            </p>
+            <p>
+              Every scenario on these pages is invented practice material. None of it is a real system, a real incident, or an employer interview.
+            </p>
+          </footer>
+        )}
       </div>
     </div>
   );

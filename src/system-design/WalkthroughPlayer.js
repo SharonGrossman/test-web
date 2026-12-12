@@ -1,10 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ArchitectureDiagram from './ArchitectureDiagram';
-
-const MODES = [
-  { id: 'briefing', label: 'Interviewee Briefing Walkthrough' },
-  { id: 'solution', label: 'Solution and Architecture' },
-];
 
 function speechSupported() {
   return typeof window !== 'undefined'
@@ -27,16 +22,64 @@ function pickVoice(synth) {
   return null;
 }
 
+function buildFrames(exercise) {
+  const naive = exercise.solution.filter((step) => step.phase === 'naive');
+  const staff = exercise.solution.filter((step) => step.phase === 'staff');
+  const same = exercise.briefing.filter((step) => step.diagram).slice(0, 2);
+  const frames = same.map((step) => ({
+    id: step.id,
+    moment: step.title,
+    note: step.caption,
+    diverged: false,
+    left: step,
+    right: step,
+  }));
+  const count = Math.min(naive.length, staff.length);
+  for (let i = 0; i < count; i += 1) {
+    frames.push({
+      id: `${naive[i].id}-${staff[i].id}`,
+      moment: staff[i].title,
+      note: staff[i].caption,
+      diverged: true,
+      left: naive[i],
+      right: staff[i],
+    });
+  }
+  return frames;
+}
+
+function Pane({ tone, label, step, exercise, idPrefix }) {
+  const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
+  return (
+    <section className={`split-pane split-pane--${tone}`} aria-label={label}>
+      <header className="split-pane__label">
+        <span>{label}</span>
+      </header>
+      <div className="split-pane__stage">
+        {diagram ? (
+          <div className="sd-diagram-scroll">
+            <ArchitectureDiagram diagram={diagram} step={step} idPrefix={idPrefix} />
+          </div>
+        ) : (
+          <p className="split-pane__text">{step.caption}</p>
+        )}
+      </div>
+      <p className="split-pane__caption">{step.caption}</p>
+    </section>
+  );
+}
+
 export default function WalkthroughPlayer({ exercise }) {
-  const [mode, setMode] = useState('briefing');
+  const frames = useMemo(() => buildFrames(exercise), [exercise]);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [voice, setVoice] = useState(false);
   const [voiceNote, setVoiceNote] = useState('');
+  const frame = frames[index] || frames[0];
 
-  const steps = mode === 'briefing' ? exercise.briefing : exercise.solution;
-  const step = steps[index] || steps[0];
-  const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
+  const spoken = frame.diverged
+    ? `${frame.moment}. Naive: ${frame.left.caption} Staff: ${frame.right.caption}`
+    : `${frame.moment}. ${frame.note}`;
 
   useEffect(() => {
     if (!playing) {
@@ -44,8 +87,7 @@ export default function WalkthroughPlayer({ exercise }) {
       return undefined;
     }
 
-    const text = step.speak || step.caption;
-    const last = steps.length - 1;
+    const last = frames.length - 1;
     let cancelled = false;
     let timer = 0;
     const supported = voice && speechSupported();
@@ -64,7 +106,7 @@ export default function WalkthroughPlayer({ exercise }) {
       const speak = () => {
         if (cancelled) return;
         synth.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(spoken);
         utterance.rate = 0.96;
         utterance.pitch = 1;
         const chosen = pickVoice(synth);
@@ -80,14 +122,13 @@ export default function WalkthroughPlayer({ exercise }) {
             setVoiceNote('Voiceover failed in this browser. Captions stay on.');
           }
         };
-        timer = window.setTimeout(finishOrAdvance, 20000);
+        timer = window.setTimeout(finishOrAdvance, 22000);
         synth.resume();
         synth.speak(utterance);
       };
 
-      const voices = synth.getVoices();
       let onVoices;
-      if (voices.length === 0) {
+      if (synth.getVoices().length === 0) {
         onVoices = () => speak();
         synth.addEventListener('voiceschanged', onVoices);
         timer = window.setTimeout(speak, 500);
@@ -103,22 +144,14 @@ export default function WalkthroughPlayer({ exercise }) {
       };
     }
 
-    const wait = Math.min(11000, Math.max(5600, text.length * 42));
+    const wait = Math.min(11000, Math.max(5200, spoken.length * 32));
     timer = window.setTimeout(finishOrAdvance, wait);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       window.speechSynthesis?.cancel();
     };
-  }, [playing, index, mode, voice, step.speak, step.caption, steps.length]);
-
-  const switchMode = (next) => {
-    if (next === mode) return;
-    setPlaying(false);
-    setMode(next);
-    setIndex(0);
-    window.speechSynthesis?.cancel();
-  };
+  }, [playing, index, voice, spoken, frames.length]);
 
   const toggleVoice = () => {
     if (!speechSupported()) {
@@ -130,106 +163,44 @@ export default function WalkthroughPlayer({ exercise }) {
     setVoice((current) => !current);
   };
 
-  const onKeyDown = (event) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      setIndex((current) => Math.min(steps.length - 1, current + 1));
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setIndex((current) => Math.max(0, current - 1));
-    }
-  };
-
   return (
-    <section className="sd-player" aria-labelledby="walkthrough-title" onKeyDown={onKeyDown}>
-      <div className="sd-player__head">
-        <h2 id="walkthrough-title">Walkthrough</h2>
-        <p>Briefing, then the naive draft against the staff flow. Voiceover stays off.</p>
+    <div className="split-player" aria-label="Naive and staff flows">
+      <div className="split-player__panes">
+        <Pane
+          tone="naive"
+          idPrefix="naive"
+          label={frame.diverged ? 'Naive AI default' : 'Same picture'}
+          step={frame.left}
+          exercise={exercise}
+        />
+        <Pane
+          tone="staff"
+          idPrefix="staff"
+          label={frame.diverged ? 'Staff flow' : 'Same picture'}
+          step={frame.right}
+          exercise={exercise}
+        />
       </div>
 
-      <div className="sd-tabs" role="tablist" aria-label="Walkthrough mode">
-        {MODES.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`tab-${item.id}`}
-            aria-selected={mode === item.id}
-            aria-controls="walkthrough-panel"
-            className={mode === item.id ? 'is-selected' : ''}
-            onClick={() => switchMode(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-
-      <div
-        className="sd-stage"
-        role="tabpanel"
-        id="walkthrough-panel"
-        aria-labelledby={`tab-${mode}`}
-        tabIndex={0}
-      >
-        <div className="sd-stage__meta">
-          <span className={`sd-phase sd-phase--${step.phase || 'brief'}`}>
-            {step.phaseLabel || step.kicker}
-          </span>
-          <span className="sd-stage__count">
-            Step {index + 1} of {steps.length}
-          </span>
-        </div>
-
-        {diagram ? (
-          <div className="sd-diagram-scroll">
-            <ArchitectureDiagram diagram={diagram} step={step} />
-          </div>
-        ) : (
-          <div className="sd-textstage">
-            <p className="sd-textstage__kicker">{step.kicker}</p>
-            {step.bullets ? (
-              <ul>
-                {step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
-            ) : (
-              <p>{step.caption}</p>
-            )}
-          </div>
-        )}
-
-        <div className="sd-progress" aria-hidden="true">
-          {steps.map((item, stepIndex) => (
+      <div className="split-rail">
+        <p className="split-rail__moment">
+          <span>{frame.diverged ? 'They diverge' : 'Still one picture'}</span>
+          {frame.moment}
+        </p>
+        <div className="split-rail__track" role="tablist" aria-label="Shared playhead">
+          {frames.map((item, frameIndex) => (
             <button
               key={item.id}
               type="button"
-              className={stepIndex === index ? 'is-current' : stepIndex < index ? 'is-done' : ''}
-              onClick={() => setIndex(stepIndex)}
-              tabIndex={-1}
-            />
+              role="tab"
+              aria-selected={frameIndex === index}
+              className={frameIndex === index ? 'is-current' : frameIndex < index ? 'is-done' : ''}
+              onClick={() => setIndex(frameIndex)}
+            >
+              <span className="sr-only">{item.moment}</span>
+            </button>
           ))}
         </div>
-        <ol className="sd-progress-list">
-          {steps.map((item, stepIndex) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                aria-current={stepIndex === index ? 'step' : undefined}
-                onClick={() => setIndex(stepIndex)}
-              >
-                {item.title}
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="sd-step-title" key={`${step.id}-title`}>{step.title}</h3>
-        <p className="sd-caption" key={step.id} aria-live="polite">{step.caption}</p>
-        {diagram && step.bullets ? (
-          <ul className="sd-step-points">
-            {step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-          </ul>
-        ) : null}
-
         <div className="sd-controls">
           <button type="button" onClick={() => setPlaying((current) => !current)} aria-pressed={playing}>
             {playing ? 'Pause' : 'Play'}
@@ -239,33 +210,22 @@ export default function WalkthroughPlayer({ exercise }) {
           </button>
           <button
             type="button"
-            onClick={() => setIndex((current) => Math.min(steps.length - 1, current + 1))}
-            disabled={index === steps.length - 1}
+            onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
+            disabled={index === frames.length - 1}
           >
             Next
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setIndex(0);
-              setPlaying(true);
-            }}
-          >
+          <button type="button" onClick={() => { setIndex(0); setPlaying(true); }}>
             Replay
           </button>
-          <button
-            type="button"
-            className={voice ? 'is-on' : ''}
-            aria-pressed={voice}
-            onClick={toggleVoice}
-          >
+          <button type="button" className={voice ? 'is-on' : ''} aria-pressed={voice} onClick={toggleVoice}>
             {voice ? 'Voiceover on' : 'Voiceover off'}
           </button>
         </div>
         <p className="sd-voice-note">
-          {voiceNote || 'Voiceover uses the browser speech API, muted by default. Arrow keys move steps when the panel is focused.'}
+          {voiceNote || 'One playhead moves both sides. Voiceover stays off.'}
         </p>
       </div>
-    </section>
+    </div>
   );
 }

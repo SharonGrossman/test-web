@@ -20,7 +20,7 @@ function edgeTone(edge, step, moving) {
   return 'idle';
 }
 
-export default function ArchitectureDiagram({ diagram, step }) {
+export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) {
   const reduced = useReducedMotion();
   if (!diagram) return null;
 
@@ -28,7 +28,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
   const failing = new Set(step.failing || []);
   const moving = new Set(step.packets || []);
   const badges = Object.fromEntries((step.badges || []).map((badge) => [badge.node, badge.text]));
-  const markerPrefix = 'sd-arrow';
+  const markerPrefix = `${idPrefix}-arrow`;
 
   return (
     <svg
@@ -78,7 +78,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
                   textAnchor="middle"
                   fill="#cabb9e"
                   fontFamily="JetBrains Mono, ui-monospace, monospace"
-                  fontSize="10"
+                  fontSize="13"
                 >
                   {edge.label}
                 </text>
@@ -118,20 +118,20 @@ export default function ArchitectureDiagram({ diagram, step }) {
             />
             <text
               x={item.x + 14}
-              y={item.y + 28}
+              y={item.y + 30}
               fill="#e8dcc4"
               fontFamily="Sora, Helvetica, sans-serif"
-              fontSize="13"
+              fontSize="17"
               fontWeight="600"
             >
               {item.title}
             </text>
             <text
               x={item.x + 14}
-              y={item.y + 48}
+              y={item.y + 52}
               fill="rgba(232, 220, 196, 0.62)"
               fontFamily="JetBrains Mono, ui-monospace, monospace"
-              fontSize="11"
+              fontSize="14"
             >
               {item.sub}
             </text>
@@ -141,7 +141,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
                 y={item.y + item.h - 14}
                 fill={state === 'fail' ? '#e0a08a' : '#c5d48a'}
                 fontFamily="JetBrains Mono, ui-monospace, monospace"
-                fontSize="10"
+                fontSize="13"
               >
                 {badges[item.id]}
               </text>

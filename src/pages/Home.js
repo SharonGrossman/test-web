@@ -85,7 +85,7 @@ export default function Home() {
         </ul>
 
         <div className="reveal" style={{ '--d': '280ms' }}>
-          <InternalLink to="/system-design-interviews" className="entry">
+          <InternalLink to="/system-design-interviews" className="entry entry--split">
             <span className="entry__kicker">portfolio</span>
             <span className="entry__title">AI-era system design interviews</span>
             <span className="entry__meta">4 kits</span>
