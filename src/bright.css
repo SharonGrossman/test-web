@@ -2,8 +2,10 @@
 
 .topnav,
 .doc--board .topnav {
-  background: rgba(255, 246, 240, 0.9);
+  background: rgba(255, 246, 240, 0.92);
   border-bottom: 1px solid var(--line);
+  margin: 0;
+  backdrop-filter: blur(10px);
 }
 
 .topnav__brand,
@@ -13,7 +15,7 @@
 }
 
 .doc--board .topnav {
-  background: linear-gradient(to bottom, rgba(255, 246, 240, 0.94), rgba(255, 246, 240, 0));
+  background: linear-gradient(to bottom, rgba(255, 246, 240, 0.96), rgba(255, 246, 240, 0));
   border-bottom: 0;
 }
 
@@ -28,38 +30,6 @@ a.sd-download:focus-visible,
 .sd-controls button[aria-pressed='true'] {
   background: var(--pop);
   color: var(--ink);
-}
-
-.fault-index__half--blank {
-  background: var(--peach);
-  color: var(--ink);
-}
-
-.fault-index__half--lived {
-  background: var(--sky);
-  color: var(--ink);
-}
-
-.fault-index__half--blank h1,
-.fault-index__half--lived h1,
-.fault-index__lead,
-.fault-link,
-.fault-link strong,
-.fault-whisper,
-.fault-map-toggle,
-.fault-kit__top h1,
-.fault-rail__moment,
-.fault-stage__line {
-  color: var(--ink);
-}
-
-.fault-index__half--blank .fault-link:hover strong,
-.fault-index__half--lived .fault-link:hover strong {
-  color: var(--ink);
-}
-
-.fault-link {
-  color: var(--muted);
 }
 
 .board-kit,
@@ -83,12 +53,6 @@ a.sd-download:focus-visible,
   border-color: transparent;
 }
 
-.fault-seam {
-  background: var(--ink);
-  box-shadow: none;
-  width: 2px;
-}
-
 .split-player__panes,
 .board__split {
   background: transparent;
@@ -96,11 +60,11 @@ a.sd-download:focus-visible,
 }
 
 .fault-stage__half--naive {
-  background: linear-gradient(180deg, rgba(255, 196, 168, 0.55), transparent 50%);
+  background: linear-gradient(180deg, rgba(255, 196, 168, 0.4), transparent 50%);
 }
 
 .fault-stage__half--staff {
-  background: linear-gradient(180deg, rgba(110, 200, 255, 0.45), transparent 50%);
+  background: linear-gradient(180deg, rgba(110, 200, 255, 0.35), transparent 50%);
 }
 
 .entry {
@@ -153,8 +117,8 @@ a.sd-download:focus-visible,
 
 .doc {
   background:
-    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(110, 200, 255, 0.18), transparent 55%),
-    radial-gradient(ellipse 50% 35% at 100% 10%, rgba(255, 196, 168, 0.22), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(110, 200, 255, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 10%, rgba(255, 196, 168, 0.18), transparent 50%),
     var(--bg);
 }
 
@@ -179,14 +143,14 @@ a.sd-download {
   color: var(--ink);
 }
 
-.fault-whisper {
-  background: rgba(255, 255, 255, 0.72);
+.fault-kit__top h1,
+.fault-rail__moment,
+.fault-stage__line {
   color: var(--ink);
 }
 
-.fault-map-toggle {
-  background: var(--pop);
-  border-color: transparent;
+.kit-index__item {
+  box-shadow: 0 8px 24px rgba(27, 36, 48, 0.05);
 }
 
 .sd-badge--green,

@@ -149,7 +149,6 @@ export default function WalkthroughPlayer({ exercise }) {
 
   return (
     <div className={`fault-stage${frame.diverged ? ' is-split' : ''}`}>
-      <div className="fault-seam" aria-hidden="true" />
       <div className="fault-stage__solo">
         <StageDiagram step={frame.left} exercise={exercise} idPrefix="solo" />
         <p className="fault-stage__line">{frame.note}</p>
