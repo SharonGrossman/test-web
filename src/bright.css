@@ -1,0 +1,114 @@
+.topnav,
+.doc--board .topnav {
+  background: rgba(244, 239, 228, 0.88);
+  border-bottom: 1px solid var(--line);
+}
+
+.topnav__brand,
+.doc h1,
+.doc h2 {
+  color: var(--ink);
+}
+
+.doc--board .topnav {
+  background: linear-gradient(to bottom, rgba(244, 239, 228, 0.92), rgba(244, 239, 228, 0));
+  border-bottom: 0;
+}
+
+.sd-download,
+a.sd-download,
+a.sd-download:hover,
+a.sd-download:focus-visible,
+.board__switch button.is-on,
+.sd-filters button.is-on,
+.sd-tabs button.is-selected,
+.sd-controls button.is-on,
+.sd-controls button[aria-pressed='true'] {
+  background: var(--pop);
+  color: #172018;
+}
+
+.fault-index__half--blank {
+  background: var(--pop);
+  color: #172018;
+}
+
+.fault-index__half--lived {
+  background: #ff8a5c;
+  color: #172018;
+}
+
+.fault-index__half--blank h1,
+.fault-index__half--lived h1,
+.fault-index__lead,
+.fault-link,
+.fault-link strong,
+.fault-whisper,
+.fault-map-toggle,
+.fault-kit__top h1,
+.fault-rail__moment,
+.fault-stage__line {
+  color: #172018;
+}
+
+.fault-index__half--blank .fault-link:hover strong,
+.fault-index__half--lived .fault-link:hover strong {
+  color: #172018;
+}
+
+.fault-link {
+  color: rgba(23, 32, 24, 0.78);
+}
+
+.board-kit,
+.sd-compare__col,
+.sd-companies li,
+.sd-flags article,
+.sd-rubric article,
+.sd-matrix__row,
+.sd-meta div,
+.sd-decision div,
+.kit-sheet,
+.sd-card {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sd-svg,
+.sd-diagram-scroll,
+.sd-textstage {
+  background: transparent;
+  border-color: transparent;
+}
+
+.fault-seam {
+  background: #172018;
+  box-shadow: none;
+  width: 2px;
+}
+
+.split-player__panes,
+.board__split {
+  background: transparent;
+  border-color: var(--line);
+}
+
+.fault-stage__half--naive {
+  background: linear-gradient(180deg, rgba(255, 138, 92, 0.28), transparent 46%);
+}
+
+.fault-stage__half--staff {
+  background: linear-gradient(180deg, rgba(228, 255, 87, 0.55), transparent 46%);
+}
+
+.entry {
+  background: var(--pop);
+  border-color: transparent;
+  color: #172018;
+}
+
+.entry__kicker,
+.entry__title,
+.entry__meta {
+  color: #172018;
+}

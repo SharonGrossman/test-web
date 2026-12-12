@@ -19,7 +19,7 @@
   width: min(140vw, 140vh);
   height: auto;
   overflow: visible;
-  opacity: 0.9;
+  opacity: 0.55;
 }
 
 .night__spin {
@@ -75,7 +75,7 @@
 }
 
 .card {
-  background: rgba(11, 12, 14, 0.94);
+  background: var(--paper);
 }
 
 .doc-orb,

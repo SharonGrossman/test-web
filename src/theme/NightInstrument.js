@@ -40,7 +40,7 @@ function Ticks({ count, inner, outer }) {
         y1={y1}
         x2={x2}
         y2={y2}
-        stroke={major ? '#e8dcc4' : '#b8c572'}
+        stroke={major ? '#172018' : '#1f7a34'}
         strokeOpacity={major ? 0.55 : 0.28}
         strokeWidth={major ? 1.6 : 0.7}
       />
@@ -60,7 +60,7 @@ function Degrees() {
         y={y}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#e8dcc4"
+        fill="#172018"
         fillOpacity="0.45"
         fontFamily="JetBrains Mono, ui-monospace, monospace"
         fontSize="13"
@@ -108,7 +108,7 @@ export default function NightInstrument() {
         <g className="night__spin night__spin--slow">
           <circle cx={CX} cy={CY} r="560" fill="none" stroke="#b8c572" strokeOpacity="0.16" />
           <Ticks count={72} inner={524} outer={556} />
-          <circle cx={CX} cy={CY} r="500" fill="none" stroke="#e8dcc4" strokeOpacity="0.12" />
+          <circle cx={CX} cy={CY} r="500" fill="none" stroke="#172018" strokeOpacity="0.2" />
           <Degrees />
         </g>
 
@@ -138,7 +138,7 @@ export default function NightInstrument() {
         <g className="night__ecc">
           <circle cx="655" cy="545" r="168" fill="none" stroke="#b8c572" strokeOpacity="0.4" />
           <circle cx="655" cy="377" r="6" fill="#b8c572" />
-          <circle cx="655" cy="545" r="3" fill="#e8dcc4" fillOpacity="0.7" />
+          <circle cx="655" cy="545" r="3" fill="#172018" fillOpacity="0.7" />
         </g>
 
         <g className="night__spin night__spin--drift">
@@ -151,12 +151,12 @@ export default function NightInstrument() {
             strokeWidth="1.1"
           />
           {STARS.map(([x, y]) => (
-            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="#e8dcc4" fillOpacity="0.8" />
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="#172018" fillOpacity="0.75" />
           ))}
         </g>
 
         <g transform={`rotate(${hands.minute} ${CX} ${CY})`}>
-          <line x1={CX} y1={CY + 36} x2={CX} y2="168" stroke="#e8dcc4" strokeWidth="1.3" strokeLinecap="round" />
+          <line x1={CX} y1={CY + 36} x2={CX} y2="168" stroke="#172018" strokeWidth="1.3" strokeLinecap="round" />
         </g>
         <g transform={`rotate(${hands.hour} ${CX} ${CY})`}>
           <line x1={CX} y1={CY + 18} x2={CX} y2="250" stroke="#b8c572" strokeWidth="2.2" strokeLinecap="round" />
@@ -165,21 +165,7 @@ export default function NightInstrument() {
           <line x1={CX} y1={CY} x2={CX} y2="150" stroke="#d98a6a" strokeWidth="0.8" strokeOpacity="0.8" />
         </g>
 
-        <circle cx={CX} cy={CY} r="54" fill="#0b0c0e" stroke="#b8c572" strokeOpacity="0.8" />
-        <circle cx={CX} cy={CY} r="46" fill="none" stroke="#e8dcc4" strokeOpacity="0.25" />
-        <text
-          x={CX}
-          y={CY + 1}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="#d4be98"
-          fontFamily="Sora, Helvetica, sans-serif"
-          fontSize="22"
-          fontWeight="600"
-          letterSpacing="1"
-        >
-          SG
-        </text>
+        <circle cx={CX} cy={CY} r="5" fill="#172018" />
       </svg>
     </div>
   );

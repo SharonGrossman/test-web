@@ -1,12 +1,14 @@
 :root {
-  --ink: #e8dcc4;
-  --muted: rgba(232, 220, 196, 0.68);
-  --faint: rgba(232, 220, 196, 0.42);
-  --bg: #0b0c0e;
-  --accent: #b8c572;
-  --accent-dim: rgba(184, 197, 114, 0.7);
-  --ember: #d98a6a;
-  --line: #252729;
+  --ink: #172018;
+  --muted: rgba(23, 32, 24, 0.72);
+  --faint: rgba(23, 32, 24, 0.5);
+  --bg: #f4efe4;
+  --paper: #fffdf8;
+  --accent: #1f7a34;
+  --accent-dim: #3d8f4a;
+  --pop: #e4ff57;
+  --ember: #ff6a45;
+  --line: rgba(23, 32, 24, 0.14);
   --font: 'Sora', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,6 +62,7 @@ a {
   min-height: 100dvh;
   padding: 1.5rem;
   overflow: hidden;
+  background: linear-gradient(90deg, var(--pop) 0 50%, #ff8a5c 50% 100%);
 }
 
 .mesh {
@@ -176,11 +179,9 @@ a {
   padding: 2.4rem 1.5rem 1.35rem;
   text-align: center;
   border-radius: 1.5rem;
-  background: rgba(13, 14, 15, 0.88);
-  border: 1px solid var(--line);
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(232, 220, 196, 0.04);
+  background: var(--paper);
+  border: 1px solid transparent;
+  box-shadow: 0 24px 60px rgba(23, 32, 24, 0.16);
   backdrop-filter: blur(22px) saturate(1.05);
 }
 
@@ -221,7 +222,7 @@ a {
 
 h1 {
   margin: 0 0 0.45rem;
-  color: #d4be98;
+  color: var(--ink);
   font-size: clamp(2rem, 6vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.045em;
