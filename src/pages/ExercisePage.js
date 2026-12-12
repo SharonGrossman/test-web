@@ -38,7 +38,7 @@ export default function ExercisePage({ exercise }) {
         <header className="fault-kit__top">
           <div>
             <p className="sd-kicker">
-              <InternalLink to="/system-design-interviews">Fault</InternalLink>
+              <InternalLink to="/system-design-interviews">Kits</InternalLink>
               {' / '}
               {exercise.number}
               {' / '}
