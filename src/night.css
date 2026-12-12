@@ -1,0 +1,100 @@
+.night {
+  position: fixed;
+  inset: -8vh -8vw;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transform: translate(var(--ix, 0px), var(--iy, 0px));
+  transition: transform 500ms var(--ease);
+}
+
+.stage,
+.doc {
+  position: relative;
+  z-index: 1;
+}
+
+.night__svg {
+  width: min(140vw, 140vh);
+  height: auto;
+  overflow: visible;
+  opacity: 0.22;
+}
+
+.night__spin {
+  transform-origin: 600px 600px;
+  animation: night-spin 180s linear infinite;
+}
+
+.night__spin--slow {
+  animation-duration: 240s;
+}
+
+.night__spin--rev {
+  animation-direction: reverse;
+  animation-duration: 140s;
+}
+
+.night__spin--drift {
+  animation-duration: 90s;
+}
+
+.night__ecc {
+  transform-origin: 600px 600px;
+  animation: night-spin 70s linear infinite;
+}
+
+.night__comet {
+  transform-origin: 600px 600px;
+  animation: night-comet 14s linear infinite;
+}
+
+.night__draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: night-draw 2.6s var(--ease) forwards;
+}
+
+@keyframes night-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes night-comet {
+  to {
+    stroke-dashoffset: -2408;
+  }
+}
+
+@keyframes night-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.card {
+  background: var(--paper);
+}
+
+.doc-orb,
+.mesh,
+.orb {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night,
+  .night__spin,
+  .night__ecc,
+  .night__comet,
+  .night__draw {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .night__draw {
+    stroke-dashoffset: 0;
+  }
+}

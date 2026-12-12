@@ -1,10 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ArchitectureDiagram from './ArchitectureDiagram';
-
-const MODES = [
-  { id: 'briefing', label: 'Interviewee Briefing Walkthrough' },
-  { id: 'solution', label: 'Solution and Architecture' },
-];
 
 function speechSupported() {
   return typeof window !== 'undefined'
@@ -27,25 +22,59 @@ function pickVoice(synth) {
   return null;
 }
 
+function buildFrames(exercise) {
+  const naive = exercise.solution.filter((step) => step.phase === 'naive');
+  const staff = exercise.solution.filter((step) => step.phase === 'staff');
+  const same = exercise.briefing.filter((step) => step.diagram).slice(0, 2);
+  const frames = same.map((step) => ({
+    id: step.id,
+    moment: step.title,
+    note: step.caption,
+    diverged: false,
+    left: step,
+    right: step,
+  }));
+  const count = Math.min(naive.length, staff.length);
+  for (let i = 0; i < count; i += 1) {
+    frames.push({
+      id: `${naive[i].id}-${staff[i].id}`,
+      moment: staff[i].title,
+      note: staff[i].caption,
+      diverged: true,
+      left: naive[i],
+      right: staff[i],
+    });
+  }
+  return frames;
+}
+
+function StageDiagram({ step, exercise, idPrefix }) {
+  const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
+  if (!diagram) return <p className="fault-stage__line">{step.caption}</p>;
+  return (
+    <div className="sd-diagram-scroll">
+      <ArchitectureDiagram diagram={diagram} step={step} idPrefix={idPrefix} />
+    </div>
+  );
+}
+
 export default function WalkthroughPlayer({ exercise }) {
-  const [mode, setMode] = useState('briefing');
+  const frames = useMemo(() => buildFrames(exercise), [exercise]);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [voice, setVoice] = useState(false);
   const [voiceNote, setVoiceNote] = useState('');
-
-  const steps = mode === 'briefing' ? exercise.briefing : exercise.solution;
-  const step = steps[index] || steps[0];
-  const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
+  const frame = frames[index] || frames[0];
+  const spoken = frame.diverged
+    ? `${frame.moment}. Naive. ${frame.left.caption} Staff. ${frame.right.caption}`
+    : `${frame.moment}. ${frame.note}`;
 
   useEffect(() => {
     if (!playing) {
       window.speechSynthesis?.cancel();
       return undefined;
     }
-
-    const text = step.speak || step.caption;
-    const last = steps.length - 1;
+    const last = frames.length - 1;
     let cancelled = false;
     let timer = 0;
     const supported = voice && speechSupported();
@@ -64,9 +93,8 @@ export default function WalkthroughPlayer({ exercise }) {
       const speak = () => {
         if (cancelled) return;
         synth.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(spoken);
         utterance.rate = 0.96;
-        utterance.pitch = 1;
         const chosen = pickVoice(synth);
         if (chosen) utterance.voice = chosen;
         utterance.onend = () => {
@@ -80,21 +108,18 @@ export default function WalkthroughPlayer({ exercise }) {
             setVoiceNote('Voiceover failed in this browser. Captions stay on.');
           }
         };
-        timer = window.setTimeout(finishOrAdvance, 20000);
+        timer = window.setTimeout(finishOrAdvance, 22000);
         synth.resume();
         synth.speak(utterance);
       };
-
-      const voices = synth.getVoices();
       let onVoices;
-      if (voices.length === 0) {
+      if (synth.getVoices().length === 0) {
         onVoices = () => speak();
         synth.addEventListener('voiceschanged', onVoices);
         timer = window.setTimeout(speak, 500);
       } else {
         speak();
       }
-
       return () => {
         cancelled = true;
         window.clearTimeout(timer);
@@ -103,22 +128,14 @@ export default function WalkthroughPlayer({ exercise }) {
       };
     }
 
-    const wait = Math.min(11000, Math.max(5600, text.length * 42));
+    const wait = Math.min(9000, Math.max(4800, spoken.length * 28));
     timer = window.setTimeout(finishOrAdvance, wait);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
       window.speechSynthesis?.cancel();
     };
-  }, [playing, index, mode, voice, step.speak, step.caption, steps.length]);
-
-  const switchMode = (next) => {
-    if (next === mode) return;
-    setPlaying(false);
-    setMode(next);
-    setIndex(0);
-    window.speechSynthesis?.cancel();
-  };
+  }, [playing, index, voice, spoken, frames.length]);
 
   const toggleVoice = () => {
     if (!speechSupported()) {
@@ -130,144 +147,70 @@ export default function WalkthroughPlayer({ exercise }) {
     setVoice((current) => !current);
   };
 
-  const onKeyDown = (event) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      setIndex((current) => Math.min(steps.length - 1, current + 1));
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      setIndex((current) => Math.max(0, current - 1));
-    }
-  };
-
   return (
-    <section className="sd-player" aria-labelledby="walkthrough-title" onKeyDown={onKeyDown}>
-      <div className="sd-player__head">
-        <h2 id="walkthrough-title">Walkthrough</h2>
-        <p>
-          Two modes. The briefing is how the round is introduced. The solution mode plays the naive AI default, then the staff-level flow. Voiceover is off until you turn it on.
-        </p>
+    <div className={`fault-stage${frame.diverged ? ' is-split' : ''}`}>
+      <div className="fault-seam" aria-hidden="true" />
+      <div className="fault-stage__solo">
+        <StageDiagram step={frame.left} exercise={exercise} idPrefix="solo" />
+        <p className="fault-stage__line">{frame.note}</p>
       </div>
-
-      <div className="sd-tabs" role="tablist" aria-label="Walkthrough mode">
-        {MODES.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            id={`tab-${item.id}`}
-            aria-selected={mode === item.id}
-            aria-controls="walkthrough-panel"
-            className={mode === item.id ? 'is-selected' : ''}
-            onClick={() => switchMode(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="fault-stage__half fault-stage__half--naive">
+        <p className="fault-stage__tag">Naive default</p>
+        <StageDiagram step={frame.left} exercise={exercise} idPrefix="naive" />
+        <p className="fault-stage__line">{frame.left.caption}</p>
       </div>
-
-      <div
-        className="sd-stage"
-        role="tabpanel"
-        id="walkthrough-panel"
-        aria-labelledby={`tab-${mode}`}
-        tabIndex={0}
-      >
-        <div className="sd-stage__meta">
-          <span className={`sd-phase sd-phase--${step.phase || 'brief'}`}>
-            {step.phaseLabel || step.kicker}
-          </span>
-          <span className="sd-stage__count">
-            Step {index + 1} of {steps.length}
-          </span>
-        </div>
-
-        {diagram ? (
-          <div className="sd-diagram-scroll">
-            <ArchitectureDiagram diagram={diagram} step={step} />
+      <div className="fault-stage__half fault-stage__half--staff">
+        <p className="fault-stage__tag">Staff flow</p>
+        <StageDiagram step={frame.right} exercise={exercise} idPrefix="staff" />
+        <p className="fault-stage__line">{frame.right.caption}</p>
+      </div>
+      <div className="fault-rail">
+        <div className="fault-rail__row">
+          <div className="fault-rail__actions">
+            <button type="button" onClick={() => setPlaying((current) => !current)}>
+              {playing ? 'Pause' : 'Play'}
+            </button>
+            <button type="button" onClick={() => setIndex(0)}>
+              Replay
+            </button>
           </div>
-        ) : (
-          <div className="sd-textstage">
-            <p className="sd-textstage__kicker">{step.kicker}</p>
-            {step.bullets ? (
-              <ul>
-                {step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
-            ) : (
-              <p>{step.caption}</p>
-            )}
-          </div>
-        )}
-
-        <div className="sd-progress" aria-hidden="true">
-          {steps.map((item, stepIndex) => (
-            <button
-              key={item.id}
-              type="button"
-              className={stepIndex === index ? 'is-current' : stepIndex < index ? 'is-done' : ''}
-              onClick={() => setIndex(stepIndex)}
-              tabIndex={-1}
-            />
-          ))}
-        </div>
-        <ol className="sd-progress-list">
-          {steps.map((item, stepIndex) => (
-            <li key={item.id}>
+          <div className="fault-rail__track" aria-label="Playhead">
+            {frames.map((item, frameIndex) => (
               <button
+                key={item.id}
                 type="button"
-                aria-current={stepIndex === index ? 'step' : undefined}
-                onClick={() => setIndex(stepIndex)}
+                className={`fault-rail__tick${frameIndex === index ? ' is-current' : ''}${frameIndex < index ? ' is-done' : ''}`}
+                style={{ left: `${frames.length === 1 ? 50 : (frameIndex / (frames.length - 1)) * 100}%` }}
+                onClick={() => setIndex(frameIndex)}
+                aria-current={frameIndex === index ? 'step' : undefined}
+                aria-label={item.moment}
               >
-                {item.title}
+                <i />
               </button>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="sd-step-title" key={`${step.id}-title`}>{step.title}</h3>
-        <p className="sd-caption" key={step.id} aria-live="polite">{step.caption}</p>
-        {diagram && step.bullets ? (
-          <ul className="sd-step-points">
-            {step.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-          </ul>
-        ) : null}
-
-        <div className="sd-controls">
-          <button type="button" onClick={() => setPlaying((current) => !current)} aria-pressed={playing}>
-            {playing ? 'Pause' : 'Play'}
-          </button>
-          <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
-            Prev
-          </button>
-          <button
-            type="button"
-            onClick={() => setIndex((current) => Math.min(steps.length - 1, current + 1))}
-            disabled={index === steps.length - 1}
-          >
-            Next
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setIndex(0);
-              setPlaying(true);
-            }}
-          >
-            Replay
-          </button>
-          <button
-            type="button"
-            className={voice ? 'is-on' : ''}
-            aria-pressed={voice}
-            onClick={toggleVoice}
-          >
-            {voice ? 'Voiceover on' : 'Voiceover off'}
-          </button>
+            ))}
+          </div>
+          <div className="fault-rail__actions">
+            <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
+              Prev
+            </button>
+            <button
+              type="button"
+              onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
+              disabled={index === frames.length - 1}
+            >
+              Next
+            </button>
+            <button type="button" onClick={toggleVoice} aria-pressed={voice}>
+              {voice ? 'Voice on' : 'Voice'}
+            </button>
+          </div>
         </div>
-        <p className="sd-voice-note">
-          {voiceNote || 'Voiceover uses the browser speech API, muted by default. Arrow keys move steps when the panel is focused.'}
+        <p className="fault-rail__moment">
+          <span>{frame.diverged ? 'They diverge' : 'One picture'}</span>
+          {frame.moment}
         </p>
+        {voiceNote ? <p className="sd-voice-note">{voiceNote}</p> : null}
       </div>
-    </section>
+    </div>
   );
 }

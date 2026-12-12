@@ -3,10 +3,6 @@ import WalkthroughPlayer from '../system-design/WalkthroughPlayer';
 import { exercises } from '../system-design/exercises';
 import { InternalLink } from '../router';
 
-function Chip({ children, tone }) {
-  return <span className={`sd-badge sd-badge--${tone}`}>{children}</span>;
-}
-
 function Rubric({ rows, seniority }) {
   return (
     <div className="sd-rubric">
@@ -22,7 +18,7 @@ function Rubric({ rows, seniority }) {
         </article>
       ))}
       <p className="sd-note">
-        Target seniority for this kit is {seniority}. Anchor 3 is the senior hire bar. Anchor 4 is the staff hire bar. On the mid-senior kit, a hire looks like a consistent 2 with flashes of 3.
+        Target: {seniority}. 3 is senior. 4 is staff. Mid-senior hire: a solid 2 with flashes of 3.
       </p>
     </div>
   );
@@ -37,67 +33,36 @@ export default function ExercisePage({ exercise }) {
     : exercise.probes;
 
   return (
-    <SiteFrame title={exercise.title}>
-      <main className="sd">
-        <header className="sd-hero sd-hero--exercise">
-          <p className="sd-kicker">
-            <InternalLink to="/system-design-interviews">System design interviews</InternalLink>
-            {' / '}
-            {exercise.number}
-          </p>
-          <h1>{exercise.title}</h1>
-          <p className="sd-lede">{exercise.summary}</p>
-          <dl className="sd-meta">
-            <div>
-              <dt>Use case</dt>
-              <dd>{exercise.useCase}</dd>
-            </div>
-            <div>
-              <dt>Format</dt>
-              <dd><Chip tone={exercise.format === 'Greenfield' ? 'green' : 'ember'}>{exercise.format}</Chip></dd>
-            </div>
-            <div>
-              <dt>Difficulty</dt>
-              <dd><Chip tone="yellow">{exercise.difficulty}</Chip></dd>
-            </div>
-            <div>
-              <dt>Seniority</dt>
-              <dd><Chip tone="aqua">{exercise.seniority}</Chip></dd>
-            </div>
-            <div>
-              <dt>Timebox</dt>
-              <dd><Chip tone="faint">{exercise.timebox}</Chip></dd>
-            </div>
-            <div>
-              <dt>Domain</dt>
-              <dd><Chip tone="pink">{exercise.domain}</Chip></dd>
-            </div>
-            <div className="sd-meta__wide">
-              <dt>Key signals</dt>
-              <dd>
-                <ul>
-                  {exercise.keySignals.map((signal) => <li key={signal}>{signal}</li>)}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-          <div className="sd-download-row">
-            <a className="sd-download" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
-              Download candidate PDF
-            </a>
-            <p>
-              The PDF is the opening packet only: scenario, starter, constraints, and the ask.
-              {exercise.incidents ? ' Brownfield packets also include the incident log.' : ' Live twists are not in the file.'}
-              {' '}No solution, no rubric, no planted flaws.
+    <SiteFrame title={exercise.title} board>
+      <main>
+        <header className="fault-kit__top">
+          <div>
+            <p className="sd-kicker">
+              <InternalLink to="/system-design-interviews">Fault</InternalLink>
+              {' / '}
+              {exercise.number}
+              {' / '}
+              {exercise.format}
             </p>
+            <h1>{exercise.title}</h1>
+          </div>
+          <div className="fault-kit__meta">
+            <span>{exercise.difficulty}</span>
+            <span>{exercise.seniority}</span>
+            <span>{exercise.timebox}</span>
+            <a className="fault-kit__pdf" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
+              PDF
+            </a>
           </div>
         </header>
 
         <WalkthroughPlayer exercise={exercise} />
 
+        <details className="kit-sheet">
+          <summary>Interviewer sheet and worked solution</summary>
         <section className="sd-block" aria-labelledby="cheat">
           <h2 id="cheat">Interviewer cheat sheet</h2>
-          <p className="sd-note">Not in the candidate PDF. Read the twists and the proposal out loud. Do not send them ahead.</p>
+          <p className="sd-note">Not in the PDF.</p>
 
           <h3>Minute by minute</h3>
           <ol className="sd-pace">
@@ -125,7 +90,7 @@ export default function ExercisePage({ exercise }) {
           ) : (
             <>
               <h3>What the assistant tends to draft</h3>
-              <p>Let them use an assistant. The failure mode to listen for is the naive path in the solution walkthrough: a clean diagram that skips the constraint you are about to change.</p>
+              <p>Listen for the naive path in the walkthrough.</p>
             </>
           )}
 
@@ -167,7 +132,6 @@ export default function ExercisePage({ exercise }) {
 
         <section className="sd-block" aria-labelledby="solution">
           <h2 id="solution">Worked reference solution</h2>
-          <p>One defensible design, not the only one. The point is the decision and the evidence, not the box count.</p>
 
           <h3>Architecture</h3>
           <ul>
@@ -210,7 +174,7 @@ export default function ExercisePage({ exercise }) {
               </li>
             ))}
           </ul>
-          <p className="sd-note">The scenario, the incidents, and the AI proposal are invented for this kit.</p>
+          <p className="sd-note">Invented scenario.</p>
         </section>
 
         <nav className="sd-pager" aria-label="Kits">
@@ -232,6 +196,7 @@ export default function ExercisePage({ exercise }) {
             </InternalLink>
           )}
         </nav>
+        </details>
       </main>
     </SiteFrame>
   );

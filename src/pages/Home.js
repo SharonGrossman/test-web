@@ -48,10 +48,6 @@ export default function Home() {
       className={`stage${ready ? ' is-ready' : ''}`}
       style={{ '--mx': '50%', '--my': '42%' }}
     >
-      <div className="mesh" aria-hidden="true" />
-      <div className="orb orb--a" aria-hidden="true" />
-      <div className="orb orb--b" aria-hidden="true" />
-      <div className="orb orb--c" aria-hidden="true" />
       <div className="spotlight" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
@@ -85,7 +81,7 @@ export default function Home() {
         </ul>
 
         <div className="reveal" style={{ '--d': '280ms' }}>
-          <InternalLink to="/system-design-interviews" className="entry">
+          <InternalLink to="/system-design-interviews" className="entry entry--split">
             <span className="entry__kicker">portfolio</span>
             <span className="entry__title">AI-era system design interviews</span>
             <span className="entry__meta">4 kits</span>

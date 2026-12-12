@@ -20,7 +20,7 @@ function edgeTone(edge, step, moving) {
   return 'idle';
 }
 
-export default function ArchitectureDiagram({ diagram, step }) {
+export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) {
   const reduced = useReducedMotion();
   if (!diagram) return null;
 
@@ -28,7 +28,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
   const failing = new Set(step.failing || []);
   const moving = new Set(step.packets || []);
   const badges = Object.fromEntries((step.badges || []).map((badge) => [badge.node, badge.text]));
-  const markerPrefix = 'sd-arrow';
+  const markerPrefix = `${idPrefix}-arrow`;
 
   return (
     <svg
@@ -39,13 +39,13 @@ export default function ArchitectureDiagram({ diagram, step }) {
     >
       <defs>
         <marker id={`${markerPrefix}-good`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#b8c572" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#1f7a68" />
         </marker>
         <marker id={`${markerPrefix}-bad`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#d98a6a" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#ff7a59" />
         </marker>
         <marker id={`${markerPrefix}-idle`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#6d6a60" />
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#8a93a3" />
         </marker>
       </defs>
 
@@ -57,7 +57,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
             <path
               d={edge.path}
               fill="none"
-              stroke={tone === 'bad' ? '#d98a6a' : tone === 'good' ? '#b8c572' : '#3a3d36'}
+              stroke={tone === 'bad' ? '#ff7a59' : tone === 'good' ? '#1f7a68' : '#8a93a3'}
               strokeWidth={tone === 'idle' ? 1.4 : 2}
               markerEnd={`url(#${markerPrefix}-${tone})`}
             />
@@ -69,16 +69,16 @@ export default function ArchitectureDiagram({ diagram, step }) {
                   width={labelWidth}
                   height={18}
                   rx="5"
-                  fill="#121410"
-                  stroke="#2a2d26"
+                  fill="#ffffff"
+                  stroke="rgba(27, 36, 48, 0.14)"
                 />
                 <text
                   x={edge.lx}
                   y={edge.ly + 3}
                   textAnchor="middle"
-                  fill="#cabb9e"
+                  fill="#1b2430"
                   fontFamily="JetBrains Mono, ui-monospace, monospace"
-                  fontSize="10"
+                  fontSize="13"
                 >
                   {edge.label}
                 </text>
@@ -86,7 +86,7 @@ export default function ArchitectureDiagram({ diagram, step }) {
             ) : null}
             {!reduced && moving.has(edge.id)
               ? [0, 1.15].map((begin) => (
-                <circle key={begin} r="4.2" fill={tone === 'bad' ? '#d98a6a' : '#d5e39a'}>
+                <circle key={begin} r="4.2" fill={tone === 'bad' ? '#ff7a59' : '#1f7a68'}>
                   <animateMotion
                     dur="2.8s"
                     begin={`${begin}s`}
@@ -102,8 +102,8 @@ export default function ArchitectureDiagram({ diagram, step }) {
 
       {diagram.nodes.map((item) => {
         const state = failing.has(item.id) ? 'fail' : active.has(item.id) ? 'active' : 'idle';
-        const stroke = state === 'fail' ? '#d98a6a' : state === 'active' ? '#b8c572' : '#2c2f28';
-        const fill = state === 'fail' ? '#2a1814' : state === 'active' ? '#1a2214' : '#161814';
+        const stroke = state === 'fail' ? '#ff7a59' : state === 'active' ? '#1a6fa8' : 'rgba(27, 36, 48, 0.16)';
+        const fill = state === 'fail' ? '#ffe8e1' : state === 'active' ? '#e8f6ff' : '#ffffff';
         return (
           <g key={item.id}>
             <rect
@@ -118,20 +118,20 @@ export default function ArchitectureDiagram({ diagram, step }) {
             />
             <text
               x={item.x + 14}
-              y={item.y + 28}
-              fill="#e8dcc4"
+              y={item.y + 30}
+              fill="#1b2430"
               fontFamily="Sora, Helvetica, sans-serif"
-              fontSize="13"
+              fontSize="17"
               fontWeight="600"
             >
               {item.title}
             </text>
             <text
               x={item.x + 14}
-              y={item.y + 48}
-              fill="rgba(232, 220, 196, 0.62)"
+              y={item.y + 52}
+              fill="rgba(27, 36, 48, 0.62)"
               fontFamily="JetBrains Mono, ui-monospace, monospace"
-              fontSize="11"
+              fontSize="14"
             >
               {item.sub}
             </text>
@@ -139,9 +139,9 @@ export default function ArchitectureDiagram({ diagram, step }) {
               <text
                 x={item.x + 14}
                 y={item.y + item.h - 14}
-                fill={state === 'fail' ? '#e0a08a' : '#c5d48a'}
+                fill={state === 'fail' ? '#b54a28' : '#1f7a68'}
                 fontFamily="JetBrains Mono, ui-monospace, monospace"
-                fontSize="10"
+                fontSize="13"
               >
                 {badges[item.id]}
               </text>

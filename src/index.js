@@ -2,6 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import './index.css';
 import './system-design.css';
+import './fault.css';
+import './night.css';
+import './bright.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 

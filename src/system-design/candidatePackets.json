@@ -14,7 +14,7 @@
       "Rejects a guarantee the log already disproves",
       "Names rollout, repair, and rollback"
     ],
-    "summary": "A running orders service confirms from payment webhooks. Duplicates, refunds, and a provider outage leave orders pending or confirmed twice.",
+    "summary": "Paid orders stay pending through duplicates, a late refund, and a provider outage.",
     "scenario": "You are looking at a small e-commerce orders service. A holiday sale next month is expected to bring about 10x order volume. The product lead says: \"Handle the traffic, and orders should never get stuck.\"",
     "starterTitle": "Starter architecture",
     "starterLead": "What is running today. This is the system you have to change. You do not get a rewrite window.",
@@ -67,7 +67,7 @@
       "Revises the design when a constraint changes, and names what was given up",
       "Treats tokens you throw away as cost"
     ],
-    "summary": "Design a multi-provider model gateway that streams tokens, survives provider failure, and enforces tier quotas without duplicating a stream.",
+    "summary": "One streaming API, several providers, quotas, and no doubled tokens.",
     "scenario": "A product calls two model providers today. Clients open one HTTP request and read the answer as a server-sent event stream. Latency spikes and provider outages are reaching users. A third provider is likely later this year. Design the gateway.",
     "starterTitle": "The prompt",
     "starterLead": "You are not handed a diagram. This is the whole opening brief.",
@@ -103,7 +103,7 @@
       "Keeps the useful part of an AI proposal and rejects the dangerous part",
       "Specifies audit, credential lifetime, and a way to stop the agent"
     ],
-    "summary": "A support agent reads tickets, queries customer SQL, and sends email with one shared credential. Ticket text has already caused an external email.",
+    "summary": "One credential can read customer data and send email. A ticket already did both.",
     "scenario": "Support uses an internal agent to read tickets and docs, look up customer orders, and send email. The agent runs with one shared service credential. Security will leave it on for every support agent only if a ticket cannot talk the agent into leaking data or emailing an arbitrary address.",
     "starterTitle": "Starter architecture",
     "starterLead": "What is running today. Ticket text is copied into the model prompt in full.",
@@ -156,7 +156,7 @@
       "Enforces budget on the run, not on a monthly chart",
       "After each constraint change, says what stays, what moves, and what was cut"
     ],
-    "summary": "Design the platform employees use to launch long-running agents. Runs call internal tools and sometimes wait overnight for a person.",
+    "summary": "Long-running agents, tool side effects, and approvals that can wait overnight.",
     "scenario": "Internal teams want one shared platform. An employee launches an agent that runs for minutes or hours, calls internal tools and APIs, and sometimes waits for a person to approve a step. Design that platform from a blank page.",
     "starterTitle": "The prompt",
     "starterLead": "You are not handed a system. You are handed the demand and a few constraints.",
