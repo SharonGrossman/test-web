@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import SiteFrame from '../system-design/SiteFrame';
 import WalkthroughPlayer from '../system-design/WalkthroughPlayer';
 import { exercises } from '../system-design/exercises';
@@ -24,7 +25,14 @@ function Rubric({ rows, seniority }) {
   );
 }
 
+const MODES = [
+  { id: 'instructions', label: 'Instructions', full: 'Interview instructions' },
+  { id: 'walk', label: 'Walkthrough', full: 'Problem and solution' },
+  { id: 'sheet', label: 'Cheat sheet', full: 'Interviewer cheat sheet' },
+];
+
 export default function ExercisePage({ exercise }) {
+  const [mode, setMode] = useState('walk');
   const previous = exercise.index > 0 ? exercises[exercise.index - 1] : null;
   const next = exercise.index < exercises.length - 1 ? exercises[exercise.index + 1] : null;
   const liveLabel = exercise.format === 'Greenfield' ? 'Mid-round constraint twists' : 'Probe questions';
@@ -33,36 +41,104 @@ export default function ExercisePage({ exercise }) {
     : exercise.probes;
 
   return (
-    <SiteFrame title={exercise.title} board>
-      <main>
-        <header className="fault-kit__top">
-          <div>
-            <p className="sd-kicker">
-              <InternalLink to="/system-design-interviews">Kits</InternalLink>
-              {' / '}
-              {exercise.number}
-              {' / '}
-              {exercise.format}
-            </p>
-            <h1>{exercise.title}</h1>
-          </div>
-          <div className="fault-kit__meta">
+    <SiteFrame title={exercise.title}>
+      <main className="kit-flow">
+        <header className="kit-flow__header">
+          <p className="sd-kicker">
+            <InternalLink to="/system-design-interviews">Kits</InternalLink>
+            {' / '}
+            {exercise.number}
+            {' / '}
+            {exercise.format}
+          </p>
+          <h1>{exercise.title}</h1>
+          <p className="kit-flow__summary">{exercise.summary}</p>
+          <div className="kit-flow__meta">
             <span>{exercise.difficulty}</span>
             <span>{exercise.seniority}</span>
             <span>{exercise.timebox}</span>
-            <a className="fault-kit__pdf" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
-              PDF
+            <span>{exercise.domain}</span>
+            <a className="kit-flow__pdf" href={exercise.pdfHref} download={`${exercise.slug}.pdf`}>
+              Candidate PDF
             </a>
           </div>
         </header>
 
-        <WalkthroughPlayer exercise={exercise} />
+        <div className="kit-modes" role="tablist" aria-label="Kit sections">
+          {MODES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={mode === item.id}
+              aria-label={item.full}
+              className={mode === item.id ? 'is-on' : ''}
+              onClick={() => setMode(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
-        <details className="kit-sheet">
-          <summary>Interviewer sheet and worked solution</summary>
-        <section className="sd-block" aria-labelledby="cheat">
-          <h2 id="cheat">Interviewer cheat sheet</h2>
-          <p className="sd-note">Not in the PDF.</p>
+        {mode === 'instructions' ? (
+        <section className="kit-flow__section" id="instructions" aria-labelledby="instructions-title">
+          <h2 id="instructions-title">1. Interview instructions</h2>
+          <p className="kit-flow__lead">
+            Give the candidate the PDF. Run the round from this page. Score what they verify, what they reject, and how they ship.
+          </p>
+
+          <h3>Scenario</h3>
+          <p>{exercise.scenario}</p>
+
+          <h3>{exercise.starterTitle}</h3>
+          <p>{exercise.starterLead}</p>
+          <ul>
+            {exercise.starterPoints.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+
+          {exercise.incidents?.length ? (
+            <>
+              <h3>Incident log</h3>
+              <ul className="kit-flow__incidents">
+                {exercise.incidents.map((item) => (
+                  <li key={item.when}>
+                    <span>{item.when}</span>
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+
+          <h3>Constraints</h3>
+          <ul>
+            {exercise.constraints.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+
+          <h3>The ask</h3>
+          <p>{exercise.ask}</p>
+
+          <h3>Signals to listen for</h3>
+          <ul>
+            {exercise.keySignals.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+        ) : null}
+
+        {mode === 'walk' ? (
+        <section className="kit-flow__section kit-flow__section--stage" id="walkthrough" aria-labelledby="walkthrough-title">
+          <h2 id="walkthrough-title">2. Problem and solution</h2>
+          <p className="kit-flow__lead">
+            Walk the problem first. Then compare the naive AI path with the staff path, one step at a time.
+          </p>
+          <WalkthroughPlayer exercise={exercise} />
+        </section>
+        ) : null}
+
+        {mode === 'sheet' ? (
+        <section className="kit-flow__section" id="cheat-sheet" aria-labelledby="cheat-title">
+          <h2 id="cheat-title">3. Interviewer cheat sheet</h2>
+          <p className="sd-note">Not in the candidate PDF.</p>
 
           <h3>Minute by minute</h3>
           <ol className="sd-pace">
@@ -128,17 +204,14 @@ export default function ExercisePage({ exercise }) {
 
           <h3>Senior vs staff rubric</h3>
           <Rubric rows={exercise.rubric} seniority={exercise.seniority} />
-        </section>
 
-        <section className="sd-block" aria-labelledby="solution">
-          <h2 id="solution">Worked reference solution</h2>
-
-          <h3>Architecture</h3>
+          <h3>Worked reference notes</h3>
+          <h4>Architecture</h4>
           <ul>
             {exercise.solutionNotes.breakdown.map((item) => <li key={item}>{item}</li>)}
           </ul>
 
-          <h3>Decision record</h3>
+          <h4>Decision record</h4>
           <dl className="sd-decision">
             <div>
               <dt>Chosen</dt>
@@ -154,18 +227,19 @@ export default function ExercisePage({ exercise }) {
             </div>
           </dl>
 
-          <h3>Verification and evidence</h3>
+          <h4>Verification and evidence</h4>
           <ul>
             {exercise.solutionNotes.evidence.map((item) => <li key={item}>{item}</li>)}
           </ul>
 
-          <h3>Production rollout and rollback</h3>
+          <h4>Production rollout and rollback</h4>
           <ol>
             {exercise.solutionNotes.rollout.map((item) => <li key={item}>{item}</li>)}
           </ol>
         </section>
+        ) : null}
 
-        <section className="sd-block" aria-labelledby="credits">
+        <section className="kit-flow__section kit-flow__section--quiet" aria-labelledby="credits">
           <h2 id="credits">Sources</h2>
           <ul className="sd-source-list">
             {exercise.sources.map((source) => (
@@ -196,7 +270,6 @@ export default function ExercisePage({ exercise }) {
             </InternalLink>
           )}
         </nav>
-        </details>
       </main>
     </SiteFrame>
   );

@@ -23,34 +23,51 @@ function pickVoice(synth) {
 }
 
 function buildFrames(exercise) {
-  const naive = exercise.solution.filter((step) => step.phase === 'naive');
-  const staff = exercise.solution.filter((step) => step.phase === 'staff');
-  const same = exercise.briefing.filter((step) => step.diagram).slice(0, 2);
-  const frames = same.map((step) => ({
+  const problem = exercise.briefing.map((step) => ({
     id: step.id,
+    section: 'Problem',
     moment: step.title,
     note: step.caption,
+    kicker: step.kicker,
+    bullets: step.bullets,
     diverged: false,
     left: step,
     right: step,
   }));
+
+  const naive = exercise.solution.filter((step) => step.phase === 'naive');
+  const staff = exercise.solution.filter((step) => step.phase === 'staff');
   const count = Math.min(naive.length, staff.length);
+  const compare = [];
   for (let i = 0; i < count; i += 1) {
-    frames.push({
+    compare.push({
       id: `${naive[i].id}-${staff[i].id}`,
+      section: 'Solution',
       moment: staff[i].title,
       note: staff[i].caption,
+      kicker: 'Naive vs staff',
       diverged: true,
       left: naive[i],
       right: staff[i],
     });
   }
-  return frames;
+  return [...problem, ...compare];
 }
 
 function StageDiagram({ step, exercise, idPrefix }) {
   const diagram = step.diagram ? exercise.diagrams[step.diagram] : null;
-  if (!diagram) return <p className="fault-stage__line">{step.caption}</p>;
+  if (!diagram) {
+    return (
+      <div className="flow-panel__empty">
+        <p>{step.caption}</p>
+        {step.bullets ? (
+          <ul>
+            {step.bullets.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div className="sd-diagram-scroll">
       <ArchitectureDiagram diagram={diagram} step={step} idPrefix={idPrefix} />
@@ -147,69 +164,100 @@ export default function WalkthroughPlayer({ exercise }) {
     setVoice((current) => !current);
   };
 
+  const jumpTo = (section) => {
+    const nextIndex = frames.findIndex((item) => item.section === section);
+    if (nextIndex >= 0) setIndex(nextIndex);
+  };
+
   return (
-    <div className={`fault-stage${frame.diverged ? ' is-split' : ''}`}>
-      <div className="fault-stage__solo">
-        <StageDiagram step={frame.left} exercise={exercise} idPrefix="solo" />
-        <p className="fault-stage__line">{frame.note}</p>
+    <div className="flow-player">
+      <div className="flow-player__tabs" role="tablist" aria-label="Walkthrough sections">
+        <button
+          type="button"
+          className={frame.section === 'Problem' ? 'is-on' : ''}
+          onClick={() => jumpTo('Problem')}
+        >
+          Problem
+        </button>
+        <button
+          type="button"
+          className={frame.section === 'Solution' ? 'is-on' : ''}
+          onClick={() => jumpTo('Solution')}
+        >
+          Solution
+        </button>
       </div>
-      <div className="fault-stage__half fault-stage__half--naive">
-        <p className="fault-stage__tag">Naive default</p>
-        <StageDiagram step={frame.left} exercise={exercise} idPrefix="naive" />
-        <p className="fault-stage__line">{frame.left.caption}</p>
+
+      <div className="flow-player__meta">
+        <p className="sd-kicker">{frame.section} · {frame.kicker}</p>
+        <h3>{frame.moment}</h3>
+        <p className="flow-player__count">
+          Step {index + 1} of {frames.length}
+        </p>
       </div>
-      <div className="fault-stage__half fault-stage__half--staff">
-        <p className="fault-stage__tag">Staff flow</p>
-        <StageDiagram step={frame.right} exercise={exercise} idPrefix="staff" />
-        <p className="fault-stage__line">{frame.right.caption}</p>
-      </div>
-      <div className="fault-rail">
-        <div className="fault-rail__row">
-          <div className="fault-rail__actions">
-            <button type="button" onClick={() => setPlaying((current) => !current)}>
-              {playing ? 'Pause' : 'Play'}
-            </button>
-            <button type="button" onClick={() => setIndex(0)}>
-              Replay
-            </button>
-          </div>
-          <div className="fault-rail__track" aria-label="Playhead">
-            {frames.map((item, frameIndex) => (
+
+      {frame.diverged ? (
+        <div className="flow-player__split">
+          <article>
+            <p className="flow-player__tag flow-player__tag--naive">Naive default</p>
+            <StageDiagram step={frame.left} exercise={exercise} idPrefix="naive" />
+            <p>{frame.left.caption}</p>
+          </article>
+          <article>
+            <p className="flow-player__tag flow-player__tag--staff">Staff flow</p>
+            <StageDiagram step={frame.right} exercise={exercise} idPrefix="staff" />
+            <p>{frame.right.caption}</p>
+          </article>
+        </div>
+      ) : (
+        <div className="flow-player__solo">
+          <StageDiagram step={frame.left} exercise={exercise} idPrefix="solo" />
+          <p>{frame.note}</p>
+          {frame.bullets ? (
+            <ul>
+              {frame.bullets.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          ) : null}
+        </div>
+      )}
+
+      <div className="flow-player__controls">
+        <button type="button" onClick={() => setPlaying((current) => !current)}>
+          {playing ? 'Pause' : 'Play'}
+        </button>
+        <button type="button" onClick={() => setIndex(0)}>
+          Restart
+        </button>
+        <ol className="flow-player__steps" aria-label="Steps">
+          {frames.map((item, frameIndex) => (
+            <li key={item.id}>
               <button
-                key={item.id}
                 type="button"
-                className={`fault-rail__tick${frameIndex === index ? ' is-current' : ''}${frameIndex < index ? ' is-done' : ''}`}
-                style={{ left: `${frames.length === 1 ? 50 : (frameIndex / (frames.length - 1)) * 100}%` }}
+                className={`${frameIndex === index ? 'is-current' : ''}${frameIndex < index ? ' is-done' : ''}`}
                 onClick={() => setIndex(frameIndex)}
                 aria-current={frameIndex === index ? 'step' : undefined}
-                aria-label={item.moment}
+                aria-label={`${item.section}: ${item.moment}`}
               >
-                <i />
+                {frameIndex + 1}
               </button>
-            ))}
-          </div>
-          <div className="fault-rail__actions">
-            <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
-              Prev
-            </button>
-            <button
-              type="button"
-              onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
-              disabled={index === frames.length - 1}
-            >
-              Next
-            </button>
-            <button type="button" onClick={toggleVoice} aria-pressed={voice}>
-              {voice ? 'Voice on' : 'Voice'}
-            </button>
-          </div>
-        </div>
-        <p className="fault-rail__moment">
-          <span>{frame.diverged ? 'They diverge' : 'One picture'}</span>
-          {frame.moment}
-        </p>
-        {voiceNote ? <p className="sd-voice-note">{voiceNote}</p> : null}
+            </li>
+          ))}
+        </ol>
+        <button type="button" onClick={() => setIndex((current) => Math.max(0, current - 1))} disabled={index === 0}>
+          Prev
+        </button>
+        <button
+          type="button"
+          onClick={() => setIndex((current) => Math.min(frames.length - 1, current + 1))}
+          disabled={index === frames.length - 1}
+        >
+          Next
+        </button>
+        <button type="button" onClick={toggleVoice} aria-pressed={voice}>
+          {voice ? 'Voice on' : 'Voice'}
+        </button>
       </div>
+      {voiceNote ? <p className="sd-voice-note">{voiceNote}</p> : null}
     </div>
   );
 }

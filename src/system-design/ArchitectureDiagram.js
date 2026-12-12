@@ -34,6 +34,7 @@ export default function ArchitectureDiagram({ diagram, step, idPrefix = 'sd' }) 
     <svg
       className="sd-svg"
       viewBox={`0 0 ${diagram.width} ${diagram.height}`}
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label={step.title}
     >
